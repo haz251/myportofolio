@@ -1,0 +1,53 @@
+var DATA = (function () {
+  function xp(title, year, desc, tags) { return { title: title, year: year, desc: desc, tags: tags.split(", "), url: "", photos: [] }; }
+  function cert(title, desc, year, file) { return { title: title, desc: desc, year: year, file: file }; }
+  function edu(school, major, period, desc) { return { school: school, major: major, period: period, desc: desc }; }
+  return {
+    firstName: "Hazuwan", lastName: "", nickname: "Zuan",
+    role: "Saya {Public Relations Specialist} di Politeknik Negeri Lampung, dengan latar belakang hortikultura, broadcasting, dan pendidikan.",
+    label: "PUBLIC RELATIONS & BROADCASTING",
+    photo: "foto.jpg",
+    email: "hzuann@gmail.com",
+    about: [
+      "Saya Hazuwan, biasa disapa Zuan. Saat ini saya bekerja sebagai Public Relations Specialist di Politeknik Negeri Lampung.",
+      "Saya lulusan Sarjana Terapan Pertanian (S.Tr.P.), program studi Teknologi Produksi Tanaman Hortikultura, Politeknik Negeri Lampung (2025, IPK 3,24), yang aktif di organisasi, broadcasting, dan pendidikan.",
+      "Saya menguasai budidaya hortikultura, pascapanen, Microsoft Office, desain grafis, dan public speaking. Saya terbuka untuk berkarier di bidang pertanian, pendidikan, komunikasi, maupun media."
+    ],
+    projects: [
+      xp("Public Relations Specialist, Politeknik Negeri Lampung", "2 Jan 2026 – sekarang", "Menangani kehumasan di almamater, tempat saya sebelumnya menjadi volunteer Humas.", "Kehumasan, Media"),
+      xp("Narasumber Future Ready and Media Excellence", "Jan 2026", "Berbagi ilmu produksi media dan broadcasting digital dengan vMix untuk generasi kreatif, pada acara yang diselenggarakan HIMAPROM.", "Public Speaking, vMix, Broadcasting"),
+      xp("Volunteer Humas Polinela, Broadcasting", "2023 – sekarang", "Mengelola publikasi, dokumentasi, dan siaran langsung acara kampus.", "Broadcasting, Dokumentasi, Media"),
+      xp("PKL PT Great Giant Pineapple, Pepaya", "Sep 2024 – Feb 2025", "Budidaya, pascapanen, dan monitoring kualitas pepaya.", "Hortikultura, Pascapanen, Pertanian"),
+      xp("Program Kampus Mengajar, SMKN 6 Bandar Lampung", "Feb – Jun 2024", "Mengajar IPA, Matematika, dan Komputer; mendukung literasi dan administrasi sekolah.", "Mengajar, Pendidikan"),
+      xp("Gubernur / Ketua Himpunan, HMJ Budidaya Tanaman Pangan", "2023", "Memimpin himpunan jurusan sebagai Gubernur HMJ.", "Kepemimpinan, Organisasi"),
+      xp("Ketua Pelaksana Seminar Nasional", "2022", "Memimpin kepanitiaan seminar nasional sebagai ketua pelaksana.", "Prestasi, Kepemimpinan, Event"),
+      xp("Lomba Cerdas Cermat BEM KBM Polinela", "2022", "Prestasi pada Lomba Cerdas Cermat yang diselenggarakan BEM KBM Polinela.", "Prestasi"),
+      xp("Talkshow FORMABAN", "2022", "Prestasi dan keterlibatan dalam kegiatan Talkshow FORMABAN.", "Prestasi, Event"),
+      xp("Staf Muda & Staf Ahli Bidang Pendidikan, BEM KBM Polinela", "2021 – 2022", "Terlibat di BEM dan forum mahasiswa Politeknik Negeri Lampung pada bidang pendidikan.", "Organisasi, Pendidikan"),
+      xp("Staf Kerja Tim Media & Informasi, FORMABAN", "2021 – 2022", "Mendukung publikasi dan informasi kegiatan organisasi.", "Media, Informasi, Organisasi"),
+      xp("Staf Kerja Tim Media & Informasi, FKMPI Lampung", "2021 – 2022", "Mendukung publikasi dan informasi kegiatan organisasi.", "Media, Informasi, Organisasi")
+    ],
+    education: [
+      edu("Politeknik Negeri Lampung", "Sarjana Terapan Pertanian (S.Tr.P.), Program Studi Teknologi Produksi Tanaman Hortikultura", "Agu 2021 – Sep 2025", "Jurusan Budidaya Tanaman Pangan. Lulus 2 September 2025 dengan IPK 3,24 (Sangat Memuaskan). Tugas akhir: Pengaruh Konsentrasi Parafin Wax terhadap Umur Simpan dan Kualitas Pascapanen Buah Pepaya California (Carica papaya L.)."),
+      edu("SMK Negeri 4 Bandar Lampung", "Akuntansi dan Keuangan Lembaga", "Jul 2018 – Jun 2021", "Lulus tahun pelajaran 2020/2021 dengan nilai ujian sekolah rata-rata 86,00. Koordinator OSIS; belajar administrasi, pengelolaan keuangan dasar, kerja tim, dan komunikasi."),
+      edu("SMP Negeri 12 Bandar Lampung", "", "2015 – 2018", "Lulus tahun pelajaran 2017/2018."),
+      edu("SD Negeri 1 Tanjung Raya", "", "2009 – 2015", "Lulus tahun pelajaran 2014/2015, Kecamatan Kedamaian, Bandar Lampung.")
+    ],
+    certs: [
+      cert("Sertifikat Narasumber", "Narasumber Future Ready and Media Excellence", "Jan 2026", "1OS4dLrTEVl5M2fWVsSoIqOXzw8wz7LiX"),
+      cert("Sertifikat PKL PT Great Giant Pineapple", "Praktik Kerja Lapangan, komoditas pepaya", "Sep 2024 – Feb 2025", "1dN9BZNSt-e76Oht4Hxq-H_ZLsyQMZ7fb"),
+      cert("Sertifikat Kampus Mengajar", "Program Kampus Mengajar, SMKN 6 Bandar Lampung", "Feb – Jun 2024", "1kd8zvVzaucWPZgeHBsHRRVHhDZgzNXLI"),
+      cert("Sertifikat Gubernur HMJ", "HMJ Budidaya Tanaman Pangan, Politeknik Negeri Lampung", "2023", "1bQC8y1_ttBGNfFcodqnjosPf220BAPoD"),
+      cert("Sertifikat Seminar Nasional", "Seminar Nasional, BEM KBM Polinela", "2022", "1zjHQclVs5b3WF0h11ICLP7Ryk9_BVDb6"),
+      cert("Sertifikat Staf BEM", "BEM KBM Polinela, Staf Muda & Staf Ahli Bidang Pendidikan", "2021 – 2022", "1-FBF7Db4tMmulIRQMO1nOpSC_qbzmRYM"),
+      cert("Sertifikat Staf FORMABAN", "Staf Kerja Tim Media & Informasi", "2021 – 2022", "16isWGXXXs7MTS-7OKf6mHrq0gOP6GyMK"),
+      cert("Sertifikat Staf FKMPI Lampung", "Staf Kerja Tim Media & Informasi", "2021 – 2022", "1hAj398HJiqwb1s_h0yUb2VDtAiw374LW")
+    ],
+    skills: "Kepemimpinan,Public Speaking,Kerja Sama Tim,Problem Solving,Adaptasi Cepat,Analytical Skills,Presentation Skills,Event Planning,Event Management,E-Sports Event Operations,Live Streaming,Dokumentasi Acara,Publikasi Media,Perangkat Audio-Visual,Desain Grafis,Canva,Microsoft Office,Microsoft Word,Microsoft Excel,Microsoft PowerPoint,Budidaya Hortikultura,Pascapanen,Agriculture".split(","),
+    links: [
+      { label: "LinkedIn", url: "https://www.linkedin.com/in/hzuan/" },
+      { label: "Instagram", url: "https://instagram.com/h.zuann" },
+      { label: "TikTok", url: "https://www.tiktok.com/@h.zuann" }
+    ]
+  };
+})();
