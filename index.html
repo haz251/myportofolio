@@ -1,53 +1,223 @@
-var DATA = (function () {
-  function xp(title, year, desc, tags) { return { title: title, year: year, desc: desc, tags: tags.split(", "), url: "", photos: [] }; }
-  function cert(title, desc, year, file) { return { title: title, desc: desc, year: year, file: file }; }
-  function edu(school, major, period, desc) { return { school: school, major: major, period: period, desc: desc }; }
-  return {
-    firstName: "Hazuwan", lastName: "", nickname: "Zuan",
-    role: "Saya {Public Relations Specialist} di Politeknik Negeri Lampung, dengan latar belakang hortikultura, broadcasting, dan pendidikan.",
-    label: "PUBLIC RELATIONS & BROADCASTING",
-    photo: "foto.jpg",
-    email: "hzuann@gmail.com",
-    about: [
-      "Saya Hazuwan, biasa disapa Zuan. Saat ini saya bekerja sebagai Public Relations Specialist di Politeknik Negeri Lampung.",
-      "Saya lulusan Sarjana Terapan Pertanian (S.Tr.P.), program studi Teknologi Produksi Tanaman Hortikultura, Politeknik Negeri Lampung (2025, IPK 3,24), yang aktif di organisasi, broadcasting, dan pendidikan.",
-      "Saya menguasai budidaya hortikultura, pascapanen, Microsoft Office, desain grafis, dan public speaking. Saya terbuka untuk berkarier di bidang pertanian, pendidikan, komunikasi, maupun media."
-    ],
-    projects: [
-      xp("Public Relations Specialist, Politeknik Negeri Lampung", "2 Jan 2026 – sekarang", "Menangani kehumasan di almamater, tempat saya sebelumnya menjadi volunteer Humas.", "Kehumasan, Media"),
-      xp("Narasumber Future Ready and Media Excellence", "Jan 2026", "Berbagi ilmu produksi media dan broadcasting digital dengan vMix untuk generasi kreatif, pada acara yang diselenggarakan HIMAPROM.", "Public Speaking, vMix, Broadcasting"),
-      xp("Volunteer Humas Polinela, Broadcasting", "2023 – sekarang", "Mengelola publikasi, dokumentasi, dan siaran langsung acara kampus.", "Broadcasting, Dokumentasi, Media"),
-      xp("PKL PT Great Giant Pineapple, Pepaya", "Sep 2024 – Feb 2025", "Budidaya, pascapanen, dan monitoring kualitas pepaya.", "Hortikultura, Pascapanen, Pertanian"),
-      xp("Program Kampus Mengajar, SMKN 6 Bandar Lampung", "Feb – Jun 2024", "Mengajar IPA, Matematika, dan Komputer; mendukung literasi dan administrasi sekolah.", "Mengajar, Pendidikan"),
-      xp("Gubernur / Ketua Himpunan, HMJ Budidaya Tanaman Pangan", "2023", "Memimpin himpunan jurusan sebagai Gubernur HMJ.", "Kepemimpinan, Organisasi"),
-      xp("Ketua Pelaksana Seminar Nasional", "2022", "Memimpin kepanitiaan seminar nasional sebagai ketua pelaksana.", "Prestasi, Kepemimpinan, Event"),
-      xp("Lomba Cerdas Cermat BEM KBM Polinela", "2022", "Prestasi pada Lomba Cerdas Cermat yang diselenggarakan BEM KBM Polinela.", "Prestasi"),
-      xp("Talkshow FORMABAN", "2022", "Prestasi dan keterlibatan dalam kegiatan Talkshow FORMABAN.", "Prestasi, Event"),
-      xp("Staf Muda & Staf Ahli Bidang Pendidikan, BEM KBM Polinela", "2021 – 2022", "Terlibat di BEM dan forum mahasiswa Politeknik Negeri Lampung pada bidang pendidikan.", "Organisasi, Pendidikan"),
-      xp("Staf Kerja Tim Media & Informasi, FORMABAN", "2021 – 2022", "Mendukung publikasi dan informasi kegiatan organisasi.", "Media, Informasi, Organisasi"),
-      xp("Staf Kerja Tim Media & Informasi, FKMPI Lampung", "2021 – 2022", "Mendukung publikasi dan informasi kegiatan organisasi.", "Media, Informasi, Organisasi")
-    ],
-    education: [
-      edu("Politeknik Negeri Lampung", "Sarjana Terapan Pertanian (S.Tr.P.), Program Studi Teknologi Produksi Tanaman Hortikultura", "Agu 2021 – Sep 2025", "Jurusan Budidaya Tanaman Pangan. Lulus 2 September 2025 dengan IPK 3,24 (Sangat Memuaskan). Tugas akhir: Pengaruh Konsentrasi Parafin Wax terhadap Umur Simpan dan Kualitas Pascapanen Buah Pepaya California (Carica papaya L.)."),
-      edu("SMK Negeri 4 Bandar Lampung", "Akuntansi dan Keuangan Lembaga", "Jul 2018 – Jun 2021", "Lulus tahun pelajaran 2020/2021 dengan nilai ujian sekolah rata-rata 86,00. Koordinator OSIS; belajar administrasi, pengelolaan keuangan dasar, kerja tim, dan komunikasi."),
-      edu("SMP Negeri 12 Bandar Lampung", "", "2015 – 2018", "Lulus tahun pelajaran 2017/2018."),
-      edu("SD Negeri 1 Tanjung Raya", "", "2009 – 2015", "Lulus tahun pelajaran 2014/2015, Kecamatan Kedamaian, Bandar Lampung.")
-    ],
-    certs: [
-      cert("Sertifikat Narasumber", "Narasumber Future Ready and Media Excellence", "Jan 2026", "1OS4dLrTEVl5M2fWVsSoIqOXzw8wz7LiX"),
-      cert("Sertifikat PKL PT Great Giant Pineapple", "Praktik Kerja Lapangan, komoditas pepaya", "Sep 2024 – Feb 2025", "1dN9BZNSt-e76Oht4Hxq-H_ZLsyQMZ7fb"),
-      cert("Sertifikat Kampus Mengajar", "Program Kampus Mengajar, SMKN 6 Bandar Lampung", "Feb – Jun 2024", "1kd8zvVzaucWPZgeHBsHRRVHhDZgzNXLI"),
-      cert("Sertifikat Gubernur HMJ", "HMJ Budidaya Tanaman Pangan, Politeknik Negeri Lampung", "2023", "1bQC8y1_ttBGNfFcodqnjosPf220BAPoD"),
-      cert("Sertifikat Seminar Nasional", "Seminar Nasional, BEM KBM Polinela", "2022", "1zjHQclVs5b3WF0h11ICLP7Ryk9_BVDb6"),
-      cert("Sertifikat Staf BEM", "BEM KBM Polinela, Staf Muda & Staf Ahli Bidang Pendidikan", "2021 – 2022", "1-FBF7Db4tMmulIRQMO1nOpSC_qbzmRYM"),
-      cert("Sertifikat Staf FORMABAN", "Staf Kerja Tim Media & Informasi", "2021 – 2022", "16isWGXXXs7MTS-7OKf6mHrq0gOP6GyMK"),
-      cert("Sertifikat Staf FKMPI Lampung", "Staf Kerja Tim Media & Informasi", "2021 – 2022", "1hAj398HJiqwb1s_h0yUb2VDtAiw374LW")
-    ],
-    skills: "Kepemimpinan,Public Speaking,Kerja Sama Tim,Problem Solving,Adaptasi Cepat,Analytical Skills,Presentation Skills,Event Planning,Event Management,E-Sports Event Operations,Live Streaming,Dokumentasi Acara,Publikasi Media,Perangkat Audio-Visual,Desain Grafis,Canva,Microsoft Office,Microsoft Word,Microsoft Excel,Microsoft PowerPoint,Budidaya Hortikultura,Pascapanen,Agriculture".split(","),
-    links: [
-      { label: "LinkedIn", url: "https://www.linkedin.com/in/hzuan/" },
-      { label: "Instagram", url: "https://instagram.com/h.zuann" },
-      { label: "TikTok", url: "https://www.tiktok.com/@h.zuann" }
-    ]
-  };
-})();
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portofolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090913;--panel:#12121f;--ink:#F1F1F6;--muted:#9A9AB0;--red:#FF2D43;--red-dim:#7d1824;--line:#2a2a3d;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:400 1.05rem/1.65 "Space Grotesk",system-ui,sans-serif;
+ background:radial-gradient(900px 500px at 85% -10%,#2a1d6b55,transparent 70%),radial-gradient(700px 500px at -10% 30%,#ff2d4318,transparent 70%),var(--bg);
+ padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 1.5rem}
+.display{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;letter-spacing:.01em}
+
+nav{display:flex;justify-content:center;padding:1.25rem 0}
+nav ul{list-style:none;margin:0;padding:.4rem;display:flex;gap:.25rem;flex-wrap:wrap;justify-content:center;background:#ffffff0d;border:1px solid var(--line);border-radius:999px;backdrop-filter:blur(8px)}
+nav a{display:block;padding:.35rem .95rem;border-radius:999px;text-decoration:none;color:var(--muted);font-size:.92rem;font-weight:500}
+nav a:hover{color:var(--ink);background:#ffffff14}
+.logo{display:grid;place-items:center;width:2rem;height:2rem;margin-right:.3rem;align-self:center;background:var(--red);color:#fff;font:400 1rem Anton,sans-serif;border-radius:4px}
+
+/* hero */
+header#top{position:relative}
+.big{font-size:clamp(3.4rem,15.5vw,12.5rem);line-height:.95;margin:.5rem 0 0;color:transparent;-webkit-text-stroke:2px var(--red);text-shadow:0 0 40px #ff2d4333;word-break:break-word}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:2rem;align-items:start;padding-bottom:3rem}
+.hello{font:700 clamp(1.8rem,3.6vw,2.6rem)/1.1 "Space Grotesk",sans-serif;font-style:italic;margin:1rem 0 .6rem}
+.name{display:inline-block;background:var(--red);color:#fff;font-size:clamp(2.6rem,5.5vw,4.4rem);line-height:1;padding:.15em .3em .08em;margin:0}
+.chip{display:inline-block;margin:1.4rem 0 1rem;border:1px solid var(--red-dim);background:#ff2d430f;padding:.25rem .8rem;font-size:.82rem;font-weight:700;letter-spacing:.04em;border-radius:3px}
+.desc{max-width:32rem;color:#cfcfdd;margin:0 0 1.5rem}
+.desc mark{background:none;color:var(--red);font-weight:700}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.7rem 1.2rem;border-radius:6px;font-weight:700;font-size:.95rem;text-decoration:none;border:1px solid var(--line);background:#ffffff0f}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{filter:brightness(1.15)}
+.stats{display:flex;gap:2rem;margin-top:2.2rem;flex-wrap:wrap}
+.stats b{display:block;font:400 2rem/1 Anton,sans-serif;color:var(--red)}
+.stats span{font-size:.85rem;color:var(--muted)}
+.photo{position:relative;z-index:2;justify-self:end;width:min(100%,400px);aspect-ratio:3/4;margin-top:calc(-1 * clamp(.5rem,3vw,2.5rem));border:2px solid var(--red);background:var(--panel);overflow:hidden;display:grid;place-items:center;box-shadow:0 0 60px #ff2d4326}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo span{font:400 9rem/1 Anton,sans-serif;color:transparent;-webkit-text-stroke:2px var(--red)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem;padding-bottom:4rem}
+.card{display:block;text-decoration:none;border:1px solid var(--red-dim);background:var(--panel);padding:1rem 1.1rem}
+.card small{color:var(--muted);font-size:.8rem}
+.card h3{margin:.1rem 0 .2rem;font-size:1.05rem;line-height:1.3}
+.card p{margin:0;font-size:.88rem;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cur{position:absolute;width:20px;height:20px;pointer-events:none;z-index:3;animation:drift 9s ease-in-out infinite alternate}
+.cur svg{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 4px #0008)}
+@keyframes drift{to{transform:translate(28px,-18px)}}
+
+/* sections */
+section{padding:3rem 0;border-top:1px solid var(--line)}
+.tag{display:inline-block;background:var(--red);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.15rem .6rem;margin-bottom:.8rem}
+h2{font-size:clamp(2rem,4vw,2.8rem);margin:0 0 1.5rem;line-height:1}
+.about p{max-width:42rem;margin:0 0 1rem;color:#d6d6e4}
+.about p:first-child{font-size:1.25rem;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.item{border:1px solid var(--line);background:var(--panel);padding:1.3rem}
+.item:first-child{grid-column:1/-1;border-color:var(--red-dim);border-left:4px solid var(--red)}
+.item .when{display:block;color:var(--red);font-size:.85rem;font-weight:500;margin-bottom:.3rem;min-height:1.2em}
+.item h3{margin:0 0 .4rem;font-size:1.2rem;line-height:1.3}
+.item:first-child h3{font-size:1.7rem}
+.item p{margin:0;color:var(--muted)}
+.cover{display:block;position:relative;width:calc(100% + 2.6rem);margin:-1.3rem -1.3rem 1rem;padding:0;border:0;background:#000;cursor:zoom-in;aspect-ratio:16/9;overflow:hidden}
+.item:first-child .cover{aspect-ratio:21/9}
+.cover img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.cover:hover img{transform:scale(1.03)}
+.cover span{position:absolute;right:.7rem;bottom:.7rem;background:#000b;color:#fff;font:700 .78rem "Space Grotesk",sans-serif;padding:.15rem .6rem;border-radius:999px}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
+.cert{border:1px solid var(--line);background:var(--panel)}
+.cert .cover{width:100%;margin:0;aspect-ratio:4/3}
+.cert div{padding:1rem 1.1rem}
+.cert h3{margin:0 0 .2rem;font-size:1.05rem;line-height:1.3}
+.cert small{display:block;color:var(--red);font-weight:500;margin-bottom:.2rem}
+.cert p{margin:0;color:var(--muted);font-size:.9rem}
+.cert .go{display:inline-block;margin-top:.6rem;color:var(--red);font-weight:700;font-size:.9rem}
+#lb{position:fixed;inset:0;z-index:50;background:#000e;display:flex;align-items:center;justify-content:center;padding:3.2rem 3.6rem}
+#lb[hidden]{display:none}
+#lb img{max-width:100%;max-height:100%;object-fit:contain}
+#lb button{position:absolute;background:#ffffff1f;color:#fff;border:0;width:2.6rem;height:2.6rem;border-radius:50%;font-size:1.6rem;line-height:1;cursor:pointer}
+#lb button:hover{background:var(--red)}
+#lb .x{top:1rem;right:1rem}#lb .pv{left:.8rem;top:50%;margin-top:-1.3rem}#lb .nx{right:.8rem;top:50%;margin-top:-1.3rem}
+#lb .cp{position:absolute;bottom:1rem;left:0;right:0;text-align:center;font-size:.9rem;color:#ccc}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem}
+.tags span,.skills span{border:1px solid var(--line);background:var(--panel);padding:.1rem .7rem;border-radius:999px;font-size:.85rem}
+.tags span.hot{border-color:var(--red);color:var(--red)}
+.item .go{display:inline-block;margin-top:.8rem;color:var(--red);font-weight:700}
+.list article{display:grid;grid-template-columns:1fr auto;gap:.3rem 1.5rem;padding:1.3rem 0;border-bottom:1px solid var(--line)}
+.list h3{margin:0;font-size:1.2rem}
+.list .when{color:var(--red);font-weight:500;text-align:right;white-space:nowrap}
+.list p{grid-column:1;margin:0;color:var(--muted);max-width:40rem}
+.skills{display:flex;flex-wrap:wrap;gap:.6rem}
+.skills span{padding:.4rem .9rem;font-size:.95rem}
+.cta{text-align:center}
+.cta h2{font-size:clamp(2.4rem,6vw,4.4rem);max-width:16ch;margin:0 auto 1rem}
+.cta p{max-width:34rem;margin:0 auto 1.8rem;color:var(--muted)}
+.mail{display:inline-block;font:400 clamp(1.5rem,4vw,2.6rem)/1.2 Anton,sans-serif;background:var(--red);color:#fff;padding:.5rem 1rem;text-decoration:none}
+.links{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:1.2rem}
+.links a{border:1px solid var(--line);background:#ffffff0f;padding:.5rem 1.1rem;border-radius:6px;font-weight:700;text-decoration:none}
+footer{color:var(--muted);font-size:.9rem;padding:1.5rem 0 2.5rem;border-top:1px solid var(--line)}
+
+@media (max-width:900px){.hero{grid-template-columns:1fr}.photo{justify-self:start;width:min(70%,340px);margin-top:0}.cards{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.cur{display:none}}
+@media (max-width:640px){.list article{grid-template-columns:1fr}.list .when{grid-column:1;text-align:left}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cur{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Navigasi"><ul>
+    <li class="logo" id="logo" aria-hidden="true"></li>
+    <li><a href="#top">Beranda</a></li>
+    <li><a href="#tentang">Tentang</a></li>
+    <li><a href="#pengalaman">Pengalaman</a></li>
+    <li><a href="#pendidikan">Pendidikan</a></li>
+    <li><a href="#keahlian">Keahlian</a></li>
+    <li><a href="#sertifikat">Sertifikat</a></li>
+    <li><a href="#kontak">Kontak</a></li>
+  </ul></nav>
+
+  <header id="top">
+    <span class="cur" aria-hidden="true" style="color:#FFD84D;top:49%;left:34%"><svg viewBox="0 0 24 24"><path d="M3 2l17 8-7 2-3 7z" fill="currentColor"/></svg></span>
+    <span class="cur" aria-hidden="true" style="color:#4FD1FF;top:46%;left:52%;animation-delay:-3s"><svg viewBox="0 0 24 24"><path d="M3 2l17 8-7 2-3 7z" fill="currentColor"/></svg></span>
+    <span class="cur" aria-hidden="true" style="color:#FFFFFF;top:70%;left:88%;animation-delay:-6s"><svg viewBox="0 0 24 24"><path d="M3 2l17 8-7 2-3 7z" fill="currentColor"/></svg></span>
+    <span class="cur" aria-hidden="true" style="color:#7CFFB2;top:62%;left:46%;animation-delay:-2s"><svg viewBox="0 0 24 24"><path d="M3 2l17 8-7 2-3 7z" fill="currentColor"/></svg></span>
+    <h1 class="display big">PORTFOLIO</h1>
+    <div class="hero">
+      <div>
+        <p class="hello">Halo, saya</p>
+        <h2 class="display name" id="name"></h2>
+        <div><span class="chip" id="chip"></span></div>
+        <p class="desc" id="role"></p>
+        <div class="btns">
+          <a class="btn pri" href="#pengalaman">Lihat pengalaman</a>
+          <a class="btn" href="#kontak">Hubungi saya</a>
+        </div>
+        <div class="stats" id="stats"></div>
+      </div>
+      <div class="photo" id="photo"></div>
+    </div>
+    <div class="cards" id="cards"></div>
+  </header>
+
+  <section id="tentang" class="about"><span class="tag">Tentang saya</span><h2 class="display">Latar belakang</h2><div id="about"></div></section>
+  <section id="pengalaman"><span class="tag">Pengalaman</span><h2 class="display">Pengalaman &amp; kegiatan</h2><div class="grid" id="projects"></div></section>
+  <section id="pendidikan"><span class="tag">Pendidikan</span><h2 class="display">Jenjang pendidikan</h2><div class="list" id="education"></div></section>
+  <section id="keahlian"><span class="tag">Keahlian</span><h2 class="display">Kemampuan saya</h2><div class="skills" id="skills"></div></section>
+  <section id="sertifikat"><span class="tag">Sertifikat</span><h2 class="display">Sertifikat saya</h2><div class="certs" id="certs"></div></section>
+  <section id="kontak" class="cta"><span class="tag">Kontak</span><h2 class="display">Mari membangun sesuatu bersama.</h2><p>Terbuka untuk kerja sama dan karier di bidang pertanian, pendidikan, komunikasi, maupun media.</p><a class="mail" id="mail"></a><div class="links" id="links"></div></section>
+  <footer id="foot"></footer>
+</div>
+<script>
+// Data dibaca dari Google Sheet lewat Code.gs
+var DATA = <?!= dataJson ?>;
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function $(id){return document.getElementById(id)}
+var full = [DATA.firstName,DATA.lastName].filter(Boolean).join(" ");
+var short = DATA.nickname || full;
+var P = DATA.projects||[], E = DATA.education||[], S = DATA.skills||[];
+
+$("name").textContent = short;
+$("logo").textContent = short.charAt(0);
+$("chip").textContent = DATA.label || "Portofolio";
+$("role").innerHTML = esc(DATA.role).replace(/\{(.+?)\}/,"<mark>$1</mark>");
+document.title = "Portofolio \u2014 " + short;
+
+$("photo").innerHTML = DATA.photo ? "<img alt='Foto "+esc(full)+"' src='"+esc(DATA.photo)+"'>" : "<span aria-hidden='true'>"+esc(short.charAt(0))+"</span>";
+
+$("stats").innerHTML = [[P.length,"pengalaman"],[S.length,"keahlian"],[E.length,"jenjang pendidikan"]]
+  .map(function(x){return "<div><b>"+x[0]+"</b><span>"+x[1]+"</span></div>"}).join("");
+
+$("cards").innerHTML = P.slice(0,3).map(function(p){
+  return "<a class='card' href='#pengalaman'>"+(p.year?"<small>"+esc(p.year)+"</small>":"")+"<h3>"+esc(p.title)+"</h3><p>"+esc(p.desc)+"</p></a>";
+}).join("");
+
+$("about").innerHTML = (DATA.about||[]).map(function(t){return "<p>"+esc(t)+"</p>"}).join("");
+
+var GAL = {};
+function src(id,sz){ return /^data:/.test(id) ? id : "https://drive.google.com/thumbnail?id="+encodeURIComponent(id)+"&sz="+sz; }
+$("projects").innerHTML = P.map(function(p,i){
+  var tags = (p.tags&&p.tags.length) ? "<div class='tags'>"+p.tags.map(function(t){return "<span"+(t==="Prestasi"?" class='hot'":"")+">"+esc(t)+"</span>"}).join("")+"</div>" : "";
+  var go = p.url ? "<a class='go' href='"+esc(p.url)+"' target='_blank' rel='noopener'>Lihat selengkapnya</a>" : "";
+  var ph = p.photos||[], cover = "";
+  if (ph.length) { GAL['p'+i] = {t:p.title, l:ph};
+    cover = "<button type='button' class='cover' data-g='p"+i+"' aria-label='Lihat dokumentasi: "+esc(p.title)+"'><img loading='lazy' alt='' src='"+esc(src(ph[0],"w800"))+"' onerror=\"this.parentNode.style.display='none'\"><span>"+ph.length+" foto</span></button>"; }
+  return "<article class='item'>"+cover+"<span class='when'>"+esc(p.year)+"</span><h3>"+esc(p.title)+"</h3><p>"+esc(p.desc)+"</p>"+tags+go+"</article>";
+}).join("");
+
+var C = DATA.certs||[];
+$("certs").innerHTML = C.map(function(c,i){
+  var img = "";
+  if (c.file) { GAL['c'+i] = {t:c.title, l:[c.file]};
+    img = "<button type='button' class='cover' data-g='c"+i+"' aria-label='Lihat sertifikat: "+esc(c.title)+"'><img loading='lazy' alt='' src='"+esc(src(c.file,"w600"))+"' onerror=\"this.parentNode.style.display='none'\"></button>"; }
+  return "<article class='cert'>"+img+"<div>"+(c.year?"<small>"+esc(c.year)+"</small>":"")+"<h3>"+esc(c.title)+"</h3>"+(c.desc?"<p>"+esc(c.desc)+"</p>":"")+(c.file?"<a class='go' href='https://drive.google.com/file/d/"+encodeURIComponent(c.file)+"/view' target='_blank' rel='noopener'>Buka file</a>":"")+"</div></article>";
+}).join("");
+if (!C.length) $("sertifikat").style.display = "none";
+
+// lightbox dokumentasi
+var lb = document.createElement("div"); lb.id = "lb"; lb.hidden = true;
+lb.innerHTML = "<button class='x' aria-label='Tutup'>&times;</button><button class='pv' aria-label='Sebelumnya'>&#8249;</button><img alt=''><button class='nx' aria-label='Berikutnya'>&#8250;</button><div class='cp'></div>";
+document.body.appendChild(lb);
+var cur = "", idx = 0;
+function show(){ var g = GAL[cur], l = g.l; lb.querySelector("img").src = src(l[idx],"w1600"); lb.querySelector(".cp").textContent = g.t+(l.length>1?" ("+(idx+1)+"/"+l.length+")":""); }
+function step(d){ var n = GAL[cur].l.length; idx = (idx+d+n)%n; show(); }
+document.addEventListener("click",function(e){ var b = e.target.closest ? e.target.closest(".cover") : null; if (b){ cur = b.getAttribute("data-g"); idx = 0; lb.hidden = false; show(); lb.querySelector(".x").focus(); } });
+lb.addEventListener("click",function(e){ var c = e.target.className; if (e.target===lb || c==="x") lb.hidden = true; else if (c==="pv") step(-1); else if (c==="nx") step(1); });
+document.addEventListener("keydown",function(e){ if (lb.hidden) return; if (e.key==="Escape") lb.hidden = true; if (e.key==="ArrowLeft") step(-1); if (e.key==="ArrowRight") step(1); });
+
+$("education").innerHTML = E.map(function(e){
+  return "<article><h3>"+esc(e.school)+"</h3><span class='when'>"+esc(e.period)+"</span><p>"+esc([e.major,e.desc].filter(Boolean).join(". "))+"</p></article>";
+}).join("");
+
+$("skills").innerHTML = S.map(function(s){return "<span>"+esc(s)+"</span>"}).join("");
+var m = $("mail"); m.href = "mailto:"+DATA.email; m.textContent = DATA.email;
+$("links").innerHTML = (DATA.links||[]).map(function(l){return "<a href='"+esc(l.url)+"' target='_blank' rel='noopener'>"+esc(l.label)+"</a>"}).join("");
+$("foot").textContent = "\u00A9 " + new Date().getFullYear() + " " + full;
+</script>
+</body>
+</html>
