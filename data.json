@@ -20,7 +20,12 @@
         "Media"
       ],
       "url": "",
-      "photos": [],
+      "photos": [
+        "foto/humas/1.jpg",
+        "foto/humas/2.jpg",
+        "foto/humas/3.jpg",
+        "foto/humas/4.jpg"
+      ],
       "mulai": "2026-01-02",
       "selesai": "2026-12-31"
     },
@@ -34,7 +39,12 @@
         "Broadcasting"
       ],
       "url": "",
-      "photos": []
+      "photos": [
+        "foto/narasumber/1.jpg",
+        "foto/narasumber/2.jpg",
+        "foto/narasumber/3.jpg",
+        "foto/narasumber/4.jpg"
+      ]
     },
     {
       "title": "Volunteer Humas Polinela, Broadcasting",
@@ -46,7 +56,12 @@
         "Media"
       ],
       "url": "",
-      "photos": []
+      "photos": [
+        "foto/volunteer/1.jpg",
+        "foto/volunteer/2.jpg",
+        "foto/volunteer/3.jpg",
+        "foto/volunteer/4.jpg"
+      ]
     },
     {
       "title": "PKL PT Great Giant Pineapple, Pepaya",
@@ -58,7 +73,12 @@
         "Pertanian"
       ],
       "url": "",
-      "photos": []
+      "photos": [
+        "foto/pkl/1.jpg",
+        "foto/pkl/2.jpg",
+        "foto/pkl/3.jpg",
+        "foto/pkl/4.jpg"
+      ]
     },
     {
       "title": "Program Kampus Mengajar, SMKN 6 Bandar Lampung",
@@ -69,7 +89,12 @@
         "Pendidikan"
       ],
       "url": "",
-      "photos": []
+      "photos": [
+        "foto/kampus-mengajar/1.jpg",
+        "foto/kampus-mengajar/2.jpg",
+        "foto/kampus-mengajar/3.jpg",
+        "foto/kampus-mengajar/4.jpg"
+      ]
     },
     {
       "title": "Gubernur / Ketua Himpunan, HMJ Budidaya Tanaman Pangan",
@@ -80,7 +105,12 @@
         "Organisasi"
       ],
       "url": "",
-      "photos": []
+      "photos": [
+        "foto/gubernur-hmj/1.jpg",
+        "foto/gubernur-hmj/2.jpg",
+        "foto/gubernur-hmj/3.jpg",
+        "foto/gubernur-hmj/4.jpg"
+      ]
     },
     {
       "title": "Ketua Pelaksana Seminar Nasional",
@@ -92,7 +122,12 @@
         "Event"
       ],
       "url": "",
-      "photos": []
+      "photos": [
+        "foto/seminar/1.jpg",
+        "foto/seminar/2.jpg",
+        "foto/seminar/3.jpg",
+        "foto/seminar/4.jpg"
+      ]
     },
     {
       "title": "Lomba Cerdas Cermat BEM KBM Polinela",
@@ -102,7 +137,12 @@
         "Prestasi"
       ],
       "url": "",
-      "photos": []
+      "photos": [
+        "foto/cerdas-cermat/1.jpg",
+        "foto/cerdas-cermat/2.jpg",
+        "foto/cerdas-cermat/3.jpg",
+        "foto/cerdas-cermat/4.jpg"
+      ]
     },
     {
       "title": "Talkshow FORMABAN",
@@ -113,7 +153,12 @@
         "Event"
       ],
       "url": "",
-      "photos": []
+      "photos": [
+        "foto/talkshow/1.jpg",
+        "foto/talkshow/2.jpg",
+        "foto/talkshow/3.jpg",
+        "foto/talkshow/4.jpg"
+      ]
     },
     {
       "title": "Staf Muda & Staf Ahli Bidang Pendidikan, BEM KBM Polinela",
@@ -124,7 +169,12 @@
         "Pendidikan"
       ],
       "url": "",
-      "photos": []
+      "photos": [
+        "foto/bem/1.jpg",
+        "foto/bem/2.jpg",
+        "foto/bem/3.jpg",
+        "foto/bem/4.jpg"
+      ]
     },
     {
       "title": "Staf Kerja Tim Media & Informasi, FORMABAN",
@@ -136,7 +186,12 @@
         "Organisasi"
       ],
       "url": "",
-      "photos": []
+      "photos": [
+        "foto/formaban/1.jpg",
+        "foto/formaban/2.jpg",
+        "foto/formaban/3.jpg",
+        "foto/formaban/4.jpg"
+      ]
     },
     {
       "title": "Staf Kerja Tim Media & Informasi, FKMPI Lampung",
@@ -148,7 +203,12 @@
         "Organisasi"
       ],
       "url": "",
-      "photos": []
+      "photos": [
+        "foto/fkmpi/1.jpg",
+        "foto/fkmpi/2.jpg",
+        "foto/fkmpi/3.jpg",
+        "foto/fkmpi/4.jpg"
+      ]
     }
   ],
   "education": [
