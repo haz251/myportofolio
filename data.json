@@ -27,7 +27,8 @@
         "foto/humas/4.jpg"
       ],
       "mulai": "2026-01-02",
-      "selesai": "2026-12-31"
+      "selesai": "2026-12-31",
+      "folder": "humas"
     },
     {
       "title": "Narasumber Future Ready and Media Excellence",
@@ -44,7 +45,8 @@
         "foto/narasumber/2.jpg",
         "foto/narasumber/3.jpg",
         "foto/narasumber/4.jpg"
-      ]
+      ],
+      "folder": "narasumber"
     },
     {
       "title": "Volunteer Humas Polinela, Broadcasting",
@@ -61,7 +63,8 @@
         "foto/volunteer/2.jpg",
         "foto/volunteer/3.jpg",
         "foto/volunteer/4.jpg"
-      ]
+      ],
+      "folder": "volunteer"
     },
     {
       "title": "PKL PT Great Giant Pineapple, Pepaya",
@@ -78,7 +81,8 @@
         "foto/pkl/2.jpg",
         "foto/pkl/3.jpg",
         "foto/pkl/4.jpg"
-      ]
+      ],
+      "folder": "pkl"
     },
     {
       "title": "Program Kampus Mengajar, SMKN 6 Bandar Lampung",
@@ -94,7 +98,8 @@
         "foto/kampus-mengajar/2.jpg",
         "foto/kampus-mengajar/3.jpg",
         "foto/kampus-mengajar/4.jpg"
-      ]
+      ],
+      "folder": "kampus-mengajar"
     },
     {
       "title": "Gubernur / Ketua Himpunan, HMJ Budidaya Tanaman Pangan",
@@ -110,7 +115,8 @@
         "foto/gubernur-hmj/2.jpg",
         "foto/gubernur-hmj/3.jpg",
         "foto/gubernur-hmj/4.jpg"
-      ]
+      ],
+      "folder": "gubernur-hmj"
     },
     {
       "title": "Ketua Pelaksana Seminar Nasional",
@@ -127,7 +133,8 @@
         "foto/seminar/2.jpg",
         "foto/seminar/3.jpg",
         "foto/seminar/4.jpg"
-      ]
+      ],
+      "folder": "seminar"
     },
     {
       "title": "Lomba Cerdas Cermat BEM KBM Polinela",
@@ -142,7 +149,8 @@
         "foto/cerdas-cermat/2.jpg",
         "foto/cerdas-cermat/3.jpg",
         "foto/cerdas-cermat/4.jpg"
-      ]
+      ],
+      "folder": "cerdas-cermat"
     },
     {
       "title": "Talkshow FORMABAN",
@@ -158,7 +166,8 @@
         "foto/talkshow/2.jpg",
         "foto/talkshow/3.jpg",
         "foto/talkshow/4.jpg"
-      ]
+      ],
+      "folder": "talkshow"
     },
     {
       "title": "Staf Muda & Staf Ahli Bidang Pendidikan, BEM KBM Polinela",
@@ -174,7 +183,8 @@
         "foto/bem/2.jpg",
         "foto/bem/3.jpg",
         "foto/bem/4.jpg"
-      ]
+      ],
+      "folder": "bem"
     },
     {
       "title": "Staf Kerja Tim Media & Informasi, FORMABAN",
@@ -191,7 +201,8 @@
         "foto/formaban/2.jpg",
         "foto/formaban/3.jpg",
         "foto/formaban/4.jpg"
-      ]
+      ],
+      "folder": "formaban"
     },
     {
       "title": "Staf Kerja Tim Media & Informasi, FKMPI Lampung",
@@ -208,7 +219,8 @@
         "foto/fkmpi/2.jpg",
         "foto/fkmpi/3.jpg",
         "foto/fkmpi/4.jpg"
-      ]
+      ],
+      "folder": "fkmpi"
     }
   ],
   "education": [

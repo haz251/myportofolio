@@ -69,19 +69,43 @@ h2{font-size:clamp(2rem,4vw,2.8rem);margin:0 0 1.5rem;line-height:1}
 .item h3{margin:0 0 .4rem;font-size:1.2rem;line-height:1.3}
 .item:first-child h3{font-size:1.7rem}
 .item p{margin:0;color:var(--muted)}
+.thumb{display:block;position:relative;width:calc(100% + 2.6rem);margin:-1.3rem -1.3rem 1rem;background:#000;aspect-ratio:16/9;overflow:hidden}
+.item:first-child .thumb{aspect-ratio:21/9}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.thumb:hover img{transform:scale(1.03)}
+.thumb span{position:absolute;right:.7rem;bottom:.7rem;background:#000b;color:#fff;font:700 .78rem "Space Grotesk",sans-serif;padding:.15rem .6rem;border-radius:999px}
+.item h3 a{text-decoration:none}
+.item h3 a:hover{color:var(--red)}
+.more{display:inline-block;margin-top:.8rem;color:var(--red);font-weight:700;text-decoration:none}
+#detail{padding:2rem 0 4rem}
+.back{display:inline-block;color:var(--muted);text-decoration:none;font-weight:500;margin-bottom:1.5rem}
+.back:hover{color:var(--ink)}
+.dwhen{display:block;color:var(--red);font-weight:500}
+.dt{font-size:clamp(2.2rem,6vw,4.4rem);line-height:1;margin:.3rem 0 1rem;max-width:20ch}
+.dlead{font-size:1.2rem;max-width:44rem;color:#d6d6e4;margin:0 0 1rem}
+.dh{font-size:1.8rem;margin:2.5rem 0 1rem}
+.shots{columns:3 260px;column-gap:.8rem}
+.shot{display:block;width:100%;margin:0 0 .8rem;padding:0;border:0;background:#000;cursor:zoom-in;break-inside:avoid;overflow:hidden}
+.shot img{display:block;width:100%;height:auto;transition:transform .3s}
+.shot:hover img{transform:scale(1.02)}
+.empty{border:1px dashed var(--line);padding:2rem;color:var(--muted);text-align:center}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:3rem;border-top:1px solid var(--line);padding-top:1.5rem}
+.pn a{display:block;text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:1rem 1.2rem}
+.pn a:hover{border-color:var(--red)}
+.pn small{display:block;color:var(--muted)}
+.pn a:last-child{text-align:right}
+@media (max-width:640px){.pn{grid-template-columns:1fr}}
 .cover{display:block;position:relative;width:calc(100% + 2.6rem);margin:-1.3rem -1.3rem 1rem;padding:0;border:0;background:#000;cursor:zoom-in;aspect-ratio:16/9;overflow:hidden}
 .item:first-child .cover{aspect-ratio:21/9}
 .cover img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s}
 .cover:hover img{transform:scale(1.03)}
 .cover span{position:absolute;right:.7rem;bottom:.7rem;background:#000b;color:#fff;font:700 .78rem "Space Grotesk",sans-serif;padding:.15rem .6rem;border-radius:999px}
-.gal{margin:-1.3rem -1.3rem 1rem}
-.gal .cover{width:100%;margin:0}
-.thumbs{display:flex;gap:2px;margin-top:2px}
-.thumb{flex:1;min-width:0;height:4.5rem;padding:0;border:0;background:#000;cursor:zoom-in}
-.thumb img{display:block;width:100%;height:100%;object-fit:cover}
 .certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
 .cert{border:1px solid var(--line);background:var(--panel)}
 .cert .cover{width:100%;margin:0;aspect-ratio:4/3}
+.cert .tile{display:grid;place-items:center;aspect-ratio:4/3;background:var(--panel);border-bottom:1px solid var(--line);text-decoration:none}
+.cert .tile b{font:400 3.2rem/1 Anton,sans-serif;color:transparent;-webkit-text-stroke:2px var(--red)}
+.cert .tile:hover b{color:var(--red)}
 .cert div{padding:1rem 1.1rem}
 .cert h3{margin:0 0 .2rem;font-size:1.05rem;line-height:1.3}
 .cert small{display:block;color:var(--red);font-weight:500;margin-bottom:.2rem}
@@ -130,6 +154,7 @@ footer{color:var(--muted);font-size:.9rem;padding:1.5rem 0 2.5rem;border-top:1px
     <li><a href="#kontak">Kontak</a></li>
   </ul></nav>
 
+  <div id="home">
   <header id="top">
     <span class="cur" aria-hidden="true" style="color:#FFD84D;top:49%;left:34%"><svg viewBox="0 0 24 24"><path d="M3 2l17 8-7 2-3 7z" fill="currentColor"/></svg></span>
     <span class="cur" aria-hidden="true" style="color:#4FD1FF;top:46%;left:52%;animation-delay:-3s"><svg viewBox="0 0 24 24"><path d="M3 2l17 8-7 2-3 7z" fill="currentColor"/></svg></span>
@@ -159,11 +184,13 @@ footer{color:var(--muted);font-size:.9rem;padding:1.5rem 0 2.5rem;border-top:1px
   <section id="keahlian"><span class="tag">Keahlian</span><h2 class="display">Kemampuan saya</h2><div class="skills" id="skills"></div></section>
   <section id="sertifikat"><span class="tag">Sertifikat</span><h2 class="display">Sertifikat saya</h2><div class="certs" id="certs"></div></section>
   <section id="kontak" class="cta"><span class="tag">Kontak</span><h2 class="display">Mari membangun sesuatu bersama.</h2><p>Terbuka untuk kerja sama dan karier di bidang pertanian, pendidikan, komunikasi, maupun media.</p><a class="mail" id="mail"></a><div class="links" id="links"></div></section>
+  </div>
+  <main id="detail" hidden></main>
   <footer id="foot"></footer>
 </div>
 <script>
 // Data dibaca dari data.json (satu folder dengan file ini)
-function init(DATA){
+function init(DATA, MAN){
 
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function $(id){return document.getElementById(id)}
@@ -173,7 +200,10 @@ function bln(d){return d.getDate()+" "+["Jan","Feb","Mar","Apr","Mei","Jun","Jul
 function tgl(x){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(x||"").trim());return m?new Date(+m[1],+m[2]-1,+m[3]):null}
 // periode otomatis: "sekarang" selama tanggal selesai belum lewat
 var P = (DATA.projects||[]).map(function(p){var a=tgl(p.mulai),b=tgl(p.selesai);
-  if(a){var h=new Date();h.setHours(0,0,0,0);p.year=bln(a)+" \u2013 "+((!b||b>=h)?"sekarang":bln(b));}return p;}), E = DATA.education||[], S = DATA.skills||[];
+  if(a){var h=new Date();h.setHours(0,0,0,0);p.year=bln(a)+" \u2013 "+((!b||b>=h)?"sekarang":bln(b));}var f=function(t){return String(t).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")};
+  p.folder = p.folder || f(p.title);
+  p.all = (MAN && MAN[p.folder] && MAN[p.folder].length) ? MAN[p.folder] : (p.photos || []);
+  return p;}), E = DATA.education||[], S = DATA.skills||[];
 
 $("name").textContent = short;
 $("logo").textContent = short.charAt(0);
@@ -187,7 +217,7 @@ $("stats").innerHTML = [[P.length,"pengalaman"],[S.length,"keahlian"],[E.length,
   .map(function(x){return "<div><b>"+x[0]+"</b><span>"+x[1]+"</span></div>"}).join("");
 
 $("cards").innerHTML = P.slice(0,3).map(function(p){
-  return "<a class='card' href='#pengalaman'>"+(p.year?"<small>"+esc(p.year)+"</small>":"")+"<h3>"+esc(p.title)+"</h3><p>"+esc(p.desc)+"</p></a>";
+  return "<a class='card' href='"+route(p)+"'>"+(p.year?"<small>"+esc(p.year)+"</small>":"")+"<h3>"+esc(p.title)+"</h3><p>"+esc(p.desc)+"</p></a>";
 }).join("");
 
 $("about").innerHTML = (DATA.about||[]).map(function(t){return "<p>"+esc(t)+"</p>"}).join("");
@@ -195,34 +225,61 @@ $("about").innerHTML = (DATA.about||[]).map(function(t){return "<p>"+esc(t)+"</p
 var GAL = {};
 // id Drive (tanpa "/" dan ".") atau path file di repo, misalnya foto/01/a.jpg
 function isId(x){ return !/[\/.]/.test(x); }
-function src(id,sz){ return /^data:/.test(id) ? id : isId(id) ? "https://drive.google.com/thumbnail?id="+encodeURIComponent(id)+"&sz="+sz : id; }
-function fileUrl(x){ return isId(x) ? "https://drive.google.com/file/d/"+encodeURIComponent(x)+"/view" : x; }
-$("projects").innerHTML = P.map(function(p,i){
-  var tags = (p.tags&&p.tags.length) ? "<div class='tags'>"+p.tags.map(function(t){return "<span"+(t==="Prestasi"?" class='hot'":"")+">"+esc(t)+"</span>"}).join("")+"</div>" : "";
-  var go = p.url ? "<a class='go' href='"+esc(p.url)+"' target='_blank' rel='noopener'>Lihat selengkapnya</a>" : "";
-  return "<article class='item' data-p='"+i+"'>"+"<span class='when'>"+esc(p.year)+"</span><h3>"+esc(p.title)+"</h3><p>"+esc(p.desc)+"</p>"+tags+go+"</article>";
+function src(id,sz){ return /^data:/.test(id) ? id : isId(id) ? "https://drive.google.com/thumbnail?id="+encodeURIComponent(id)+"&sz="+sz : encodeURI(id); }
+function fileUrl(x){ return isId(x) ? "https://drive.google.com/file/d/"+encodeURIComponent(x)+"/view" : encodeURI(x); }
+function route(p){ return "#/kegiatan/"+encodeURIComponent(p.folder); }
+function tagHtml(p){ return (p.tags&&p.tags.length) ? "<div class='tags'>"+p.tags.map(function(t){return "<span"+(t==="Prestasi"?" class='hot'":"")+">"+esc(t)+"</span>"}).join("")+"</div>" : ""; }
+$("projects").innerHTML = P.map(function(p){
+  var ph = p.all, cover = "";
+  if (ph.length) cover = "<a class='thumb' href='"+route(p)+"' aria-label='Lihat dokumentasi: "+esc(p.title)+"'><img loading='lazy' alt='' src='"+esc(src(ph[0],"w800"))+"' onerror=\"this.parentNode.style.display='none'\"><span>"+ph.length+" foto</span></a>";
+  return "<article class='item'>"+cover+"<span class='when'>"+esc(p.year)+"</span><h3><a href='"+route(p)+"'>"+esc(p.title)+"</a></h3><p>"+esc(p.desc)+"</p>"+tagHtml(p)+"<a class='more' href='"+route(p)+"'>"+(ph.length?"Lihat dokumentasi":"Lihat detail")+" &rarr;</a></article>";
 }).join("");
 
-// Galeri: hanya foto yang berhasil dimuat yang ditampilkan
-P.forEach(function(p,i){
-  Promise.all((p.photos||[]).map(function(f){ return new Promise(function(ok){
-    var im = new Image(); im.onload = function(){ok(f)}; im.onerror = function(){ok(null)}; im.src = src(f,"w800");
-  });})).then(function(r){
-    var l = r.filter(Boolean); if (!l.length) return;
-    GAL['p'+i] = {t:p.title, l:l};
-    function btn(k,cls,extra){ return "<button type='button' class='"+cls+"' data-g='p"+i+"' data-i='"+k+"' aria-label='Lihat foto "+(k+1)+": "+esc(p.title).replace(/'/g,"&#39;")+"'><img alt='' src='"+esc(src(l[k],"w800"))+"'>"+(extra||"")+"</button>"; }
-    var html = btn(0,"cover","<span>"+l.length+" foto</span>");
-    if (l.length>1) html += "<div class='thumbs'>"+l.slice(1).map(function(f,k){return btn(k+1,"thumb")}).join("")+"</div>";
-    var el = document.querySelector("[data-p='"+i+"']");
-    el.insertAdjacentHTML("afterbegin","<div class='gal'>"+html+"</div>");
-  });
-});
+// halaman detail tiap kegiatan
+var home = $("home"), det = $("detail");
+function showDetail(f){
+  var i = -1; P.forEach(function(p,k){ if (p.folder === f) i = k; });
+  if (i < 0) { location.hash = "#pengalaman"; return; }
+  var p = P[i], ph = p.all;
+  GAL["d"] = {t:p.title, l:ph};
+  var nav = "<div class='pn'>"+(P[i-1] ? "<a href='"+route(P[i-1])+"'><small>&larr; Sebelumnya</small>"+esc(P[i-1].title)+"</a>" : "<span></span>")+(P[i+1] ? "<a href='"+route(P[i+1])+"'><small>Berikutnya &rarr;</small>"+esc(P[i+1].title)+"</a>" : "<span></span>")+"</div>";
+  var shots = ph.length ? "<div class='shots'>"+ph.map(function(x,k){ return "<button type='button' class='shot' data-g='d' data-i='"+k+"' aria-label='Perbesar foto "+(k+1)+"'><img loading='lazy' alt='Dokumentasi "+esc(p.title)+" ("+(k+1)+")' src='"+esc(src(x,"w800"))+"' onerror=\"this.parentNode.remove()\"></button>"; }).join("")+"</div>"
+    : "<div class='empty'>Dokumentasi untuk kegiatan ini akan segera ditambahkan.</div>";
+  det.innerHTML = "<a class='back' href='#pengalaman'>&larr; Kembali ke pengalaman</a><span class='dwhen'>"+esc(p.year)+"</span><h1 class='display dt'>"+esc(p.title)+"</h1><p class='dlead'>"+esc(p.desc)+"</p>"+tagHtml(p)
+    +(p.url ? "<p><a class='more' href='"+esc(p.url)+"' target='_blank' rel='noopener'>Kunjungi tautan &rarr;</a></p>" : "")
+    +"<h2 class='display dh'>Dokumentasi</h2>"+shots+nav;
+  home.hidden = true; det.hidden = false; document.title = p.title+" \u2014 "+short; window.scrollTo(0,0);
+}
+function router(){
+  var h = location.hash, m = /^#\/kegiatan\/(.+)$/.exec(h);
+  if (m) { showDetail(decodeURIComponent(m[1])); return; }
+  var was = !det.hidden;
+  det.hidden = true; home.hidden = false; document.title = "Portofolio \u2014 "+short;
+  if (h.length > 1) { var el = document.getElementById(h.slice(1)); if (el) setTimeout(function(){ el.scrollIntoView(); }, 0); }
+  else if (was) window.scrollTo(0,0);
+}
+addEventListener("hashchange", router);
 
-var C = DATA.certs||[];
+// sertifikat: dicocokkan lewat NAMA FILE di folder sertifikat/ (judul = nama file), id Drive tetap bisa dipakai
+var SERT = (MAN && MAN.__sertifikat) || [];
+function nm(x){ return decodeURIComponent(String(x).split("/").pop()).replace(/\.[^.]+$/,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim(); }
+function ext(x){ var q = /\.([a-z0-9]+)$/i.exec(String(x)); return q ? q[1].toLowerCase() : ""; }
+var used = {};
+var C = (DATA.certs||[]).map(function(c){
+  var key = nm(c.file && !isId(c.file) ? c.file : c.title);
+  var hit = SERT.filter(function(x){ var n = nm(x); return n === key || n.indexOf(key+" ") === 0; })[0];
+  if (hit) used[hit] = 1;
+  var f = c.file ? (isId(c.file) ? c.file : (c.file.indexOf("/") < 0 ? "sertifikat/"+c.file : c.file)) : "";
+  return {title:c.title, desc:c.desc, year:c.year, file: hit || f};
+});
+SERT.forEach(function(x){ if (!used[x]) C.push({title: decodeURIComponent(x.split("/").pop()).replace(/\.[^.]+$/,""), desc:"", year:"", file:x}); });
 $("certs").innerHTML = C.map(function(c,i){
   var img = "";
-  if (c.file) { GAL['c'+i] = {t:c.title, l:[c.file]};
-    img = "<button type='button' class='cover' data-g='c"+i+"' aria-label='Lihat sertifikat: "+esc(c.title)+"'><img loading='lazy' alt='' src='"+esc(src(c.file,"w600"))+"' onerror=\"this.parentNode.style.display='none'\"></button>"; }
+  if (c.file) {
+    if (ext(c.file) === "pdf") img = "<a class='tile' href='"+esc(fileUrl(c.file))+"' target='_blank' rel='noopener' aria-label='Buka PDF: "+esc(c.title)+"'><b>PDF</b></a>";
+    else { GAL['c'+i] = {t:c.title, l:[c.file]};
+      img = "<button type='button' class='cover' data-g='c"+i+"' aria-label='Lihat sertifikat: "+esc(c.title)+"'><img loading='lazy' alt='' src='"+esc(src(c.file,"w600"))+"' onerror=\"this.parentNode.style.display='none'\"></button>"; }
+  }
   return "<article class='cert'>"+img+"<div>"+(c.year?"<small>"+esc(c.year)+"</small>":"")+"<h3>"+esc(c.title)+"</h3>"+(c.desc?"<p>"+esc(c.desc)+"</p>":"")+(c.file?"<a class='go' href='"+esc(fileUrl(c.file))+"' target='_blank' rel='noopener'>Buka file</a>":"")+"</div></article>";
 }).join("");
 if (!C.length) $("sertifikat").style.display = "none";
@@ -234,7 +291,7 @@ document.body.appendChild(lb);
 var cur = "", idx = 0;
 function show(){ var g = GAL[cur], l = g.l; lb.querySelector("img").src = src(l[idx],"w1600"); lb.querySelector(".cp").textContent = g.t+(l.length>1?" ("+(idx+1)+"/"+l.length+")":""); }
 function step(d){ var n = GAL[cur].l.length; idx = (idx+d+n)%n; show(); }
-document.addEventListener("click",function(e){ var b = e.target.closest ? e.target.closest(".cover,.thumb") : null; if (b){ cur = b.getAttribute("data-g"); idx = +b.getAttribute("data-i") || 0; lb.hidden = false; show(); lb.querySelector(".x").focus(); } });
+document.addEventListener("click",function(e){ var b = e.target.closest ? e.target.closest(".cover,.shot") : null; if (b){ cur = b.getAttribute("data-g"); idx = +(b.getAttribute("data-i")||0); lb.hidden = false; show(); lb.querySelector(".x").focus(); } });
 lb.addEventListener("click",function(e){ var c = e.target.className; if (e.target===lb || c==="x") lb.hidden = true; else if (c==="pv") step(-1); else if (c==="nx") step(1); });
 document.addEventListener("keydown",function(e){ if (lb.hidden) return; if (e.key==="Escape") lb.hidden = true; if (e.key==="ArrowLeft") step(-1); if (e.key==="ArrowRight") step(1); });
 
@@ -246,8 +303,15 @@ $("skills").innerHTML = S.map(function(s){return "<span>"+esc(s)+"</span>"}).joi
 var m = $("mail"); m.href = "mailto:"+DATA.email; m.textContent = DATA.email;
 $("links").innerHTML = (DATA.links||[]).map(function(l){return "<a href='"+esc(l.url)+"' target='_blank' rel='noopener'>"+esc(l.label)+"</a>"}).join("");
 $("foot").textContent = "\u00A9 " + new Date().getFullYear() + " " + full;
+router();
 }
-fetch("data.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(init).catch(function(){
+function getJson(u, fallback){
+  return fetch(u,{cache:"no-cache"}).then(function(r){ if (!r.ok) throw 0; return r.json(); }).catch(function(){ return fallback; });
+}
+Promise.all([getJson("data.json", null), getJson("foto/manifest.json", {})]).then(function(a){
+  if (!a[0]) throw 0;
+  init(a[0], a[1]);
+}).catch(function(){
   document.body.insertAdjacentHTML("afterbegin","<p style='padding:2rem;text-align:center'>Data portofolio tidak dapat dimuat. Pastikan file data.json ada di folder yang sama dengan index.html.</p>");
 });
 
