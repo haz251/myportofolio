@@ -48,6 +48,10 @@ header#top{position:relative}
 .card small{color:var(--muted);font-size:.8rem}
 .card h3{margin:.1rem 0 .2rem;font-size:1.05rem;line-height:1.3}
 .card p{margin:0;font-size:.88rem;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.swarm-on .cur{display:none}
+#swarm{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0;transition:opacity .3s}
+#swarm span{position:absolute;left:0;top:0;width:18px;height:18px;will-change:transform}
+#swarm svg{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 4px #0009)}
 .cur{position:absolute;width:20px;height:20px;pointer-events:none;z-index:3;animation:drift 9s ease-in-out infinite alternate}
 .cur svg{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 4px #0008)}
 @keyframes drift{to{transform:translate(28px,-18px)}}
@@ -153,14 +157,18 @@ footer{color:var(--muted);font-size:.9rem;padding:1.5rem 0 2.5rem;border-top:1px
   <footer id="foot"></footer>
 </div>
 <script>
-// Data dibaca dari Google Sheet lewat Code.gs
-var DATA = <?!= dataJson ?>;
+// Data dibaca dari data.json (satu folder dengan file ini)
+function init(DATA){
 
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function $(id){return document.getElementById(id)}
 var full = [DATA.firstName,DATA.lastName].filter(Boolean).join(" ");
 var short = DATA.nickname || full;
-var P = DATA.projects||[], E = DATA.education||[], S = DATA.skills||[];
+function bln(d){return d.getDate()+" "+["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"][d.getMonth()]+" "+d.getFullYear()}
+function tgl(x){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(x||"").trim());return m?new Date(+m[1],+m[2]-1,+m[3]):null}
+// periode otomatis: "sekarang" selama tanggal selesai belum lewat
+var P = (DATA.projects||[]).map(function(p){var a=tgl(p.mulai),b=tgl(p.selesai);
+  if(a){var h=new Date();h.setHours(0,0,0,0);p.year=bln(a)+" \u2013 "+((!b||b>=h)?"sekarang":bln(b));}return p;}), E = DATA.education||[], S = DATA.skills||[];
 
 $("name").textContent = short;
 $("logo").textContent = short.charAt(0);
@@ -180,7 +188,10 @@ $("cards").innerHTML = P.slice(0,3).map(function(p){
 $("about").innerHTML = (DATA.about||[]).map(function(t){return "<p>"+esc(t)+"</p>"}).join("");
 
 var GAL = {};
-function src(id,sz){ return /^data:/.test(id) ? id : "https://drive.google.com/thumbnail?id="+encodeURIComponent(id)+"&sz="+sz; }
+// id Drive (tanpa "/" dan ".") atau path file di repo, misalnya foto/01/a.jpg
+function isId(x){ return !/[\/.]/.test(x); }
+function src(id,sz){ return /^data:/.test(id) ? id : isId(id) ? "https://drive.google.com/thumbnail?id="+encodeURIComponent(id)+"&sz="+sz : id; }
+function fileUrl(x){ return isId(x) ? "https://drive.google.com/file/d/"+encodeURIComponent(x)+"/view" : x; }
 $("projects").innerHTML = P.map(function(p,i){
   var tags = (p.tags&&p.tags.length) ? "<div class='tags'>"+p.tags.map(function(t){return "<span"+(t==="Prestasi"?" class='hot'":"")+">"+esc(t)+"</span>"}).join("")+"</div>" : "";
   var go = p.url ? "<a class='go' href='"+esc(p.url)+"' target='_blank' rel='noopener'>Lihat selengkapnya</a>" : "";
@@ -195,7 +206,7 @@ $("certs").innerHTML = C.map(function(c,i){
   var img = "";
   if (c.file) { GAL['c'+i] = {t:c.title, l:[c.file]};
     img = "<button type='button' class='cover' data-g='c"+i+"' aria-label='Lihat sertifikat: "+esc(c.title)+"'><img loading='lazy' alt='' src='"+esc(src(c.file,"w600"))+"' onerror=\"this.parentNode.style.display='none'\"></button>"; }
-  return "<article class='cert'>"+img+"<div>"+(c.year?"<small>"+esc(c.year)+"</small>":"")+"<h3>"+esc(c.title)+"</h3>"+(c.desc?"<p>"+esc(c.desc)+"</p>":"")+(c.file?"<a class='go' href='https://drive.google.com/file/d/"+encodeURIComponent(c.file)+"/view' target='_blank' rel='noopener'>Buka file</a>":"")+"</div></article>";
+  return "<article class='cert'>"+img+"<div>"+(c.year?"<small>"+esc(c.year)+"</small>":"")+"<h3>"+esc(c.title)+"</h3>"+(c.desc?"<p>"+esc(c.desc)+"</p>":"")+(c.file?"<a class='go' href='"+esc(fileUrl(c.file))+"' target='_blank' rel='noopener'>Buka file</a>":"")+"</div></article>";
 }).join("");
 if (!C.length) $("sertifikat").style.display = "none";
 
@@ -218,6 +229,44 @@ $("skills").innerHTML = S.map(function(s){return "<span>"+esc(s)+"</span>"}).joi
 var m = $("mail"); m.href = "mailto:"+DATA.email; m.textContent = DATA.email;
 $("links").innerHTML = (DATA.links||[]).map(function(l){return "<a href='"+esc(l.url)+"' target='_blank' rel='noopener'>"+esc(l.label)+"</a>"}).join("");
 $("foot").textContent = "\u00A9 " + new Date().getFullYear() + " " + full;
+}
+fetch("data.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(init).catch(function(){
+  document.body.insertAdjacentHTML("afterbegin","<p style='padding:2rem;text-align:center'>Data portofolio tidak dapat dimuat. Pastikan file data.json ada di folder yang sama dengan index.html.</p>");
+});
+
+// Kursor berkerumun: sekawanan panah kecil mengikuti kursor mouse (hanya di perangkat dengan mouse)
+(function(){
+  if (!matchMedia("(hover:hover) and (pointer:fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var colors = ["#FFD84D","#4FD1FF","#FFFFFF","#7CFFB2","#FF6B57","#A78BFA","#FF9F43","#3FD6D0"];
+  var box = document.createElement("div"); box.id = "swarm"; box.setAttribute("aria-hidden","true");
+  var n = colors.length, items = [], i;
+  for (i = 0; i < n; i++) {
+    var el = document.createElement("span");
+    el.innerHTML = "<svg viewBox='0 0 24 24'><path d='M3 2l17 8-7 2-3 7z' fill='"+colors[i]+"'/></svg>";
+    box.appendChild(el);
+    items.push({el:el, x:0, y:0, a:(i/n)*Math.PI*2, r:26+(i%4)*14, k:.05+(i%5)*.025, ph:i*1.3, sp:.8+(i%3)*.35});
+  }
+  document.body.appendChild(box); document.body.classList.add("swarm-on");
+  var px = -100, py = -100, seen = false, burst = 0, t0 = performance.now();
+  addEventListener("pointermove", function(e){
+    if (e.pointerType !== "mouse") return;
+    px = e.clientX; py = e.clientY;
+    if (!seen) { seen = true; items.forEach(function(o){ o.x = px; o.y = py; }); box.style.opacity = 1; }
+  }, {passive:true});
+  addEventListener("pointerdown", function(){ burst = 1; });
+  document.documentElement.addEventListener("mouseleave", function(){ box.style.opacity = 0; seen = false; });
+  function tick(now){
+    var t = (now - t0) / 1000; burst *= 0.93;
+    for (var j = 0; j < n; j++) {
+      var o = items[j], rr = o.r * (1 + burst * 2.2) + Math.sin(t * o.sp + o.ph) * 8;
+      var tx = px + Math.cos(o.a + t * o.sp * .6) * rr, ty = py + Math.sin(o.a + t * o.sp * .6) * rr;
+      o.x += (tx - o.x) * o.k; o.y += (ty - o.y) * o.k;
+      o.el.style.transform = "translate3d(" + o.x + "px," + o.y + "px,0)";
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
 </script>
 </body>
 </html>
