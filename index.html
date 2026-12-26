@@ -283,6 +283,50 @@ section h2.display,.cta h2,.dt{color:#b3161f}
 #after section[id]{scroll-margin-top:3.5rem}
 @media (max-aspect-ratio:1/1){.dnav.lengket{padding:calc(.8rem + env(safe-area-inset-top,0px)) .8rem .8rem}#after section[id]{scroll-margin-top:4.2rem}}
 </style>
+<style>
+/* Pengalaman & kegiatan: kartu geser sesuai desain */
+#home{overflow-x:clip}
+#after section#pengalaman{--u:min(.0732vw,.1302vh);position:relative;margin:0 calc(50% - 50vw);width:100vw;height:100vh;height:100svh;min-height:420px;padding:0;border:0;overflow:hidden;scroll-margin-top:0;background:radial-gradient(34% 40% at 100% 0,#66121a,transparent),#100f0d}
+@supports (height:1svh){#after section#pengalaman{--u:min(.0732vw,.1302svh)}}
+#pengalaman h2.display{position:absolute;z-index:3;left:6%;top:calc(var(--u)*72);margin:0;font-size:calc(var(--u)*66);line-height:1.25;white-space:nowrap;pointer-events:none;text-shadow:0 2px 12px #000a}
+#pengalaman #projects{position:absolute;z-index:2;left:0;right:0;top:calc(var(--u)*100);height:calc(var(--u)*514);display:flex;gap:0;padding:calc(var(--u)*20) calc(100% - 5.86% - var(--u)*900) calc(var(--u)*20) 5.86%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-left:5.86%;scrollbar-width:none;cursor:grab}
+#projects::-webkit-scrollbar{display:none}
+#projects.tarik{scroll-snap-type:none;cursor:grabbing;user-select:none}
+#pengalaman #projects>.item{position:relative;flex:0 0 calc(var(--u)*900);height:calc(var(--u)*474);box-sizing:border-box;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:calc(var(--u)*20);overflow:hidden;background:var(--panel);border:0;border-left:calc(var(--u)*6) solid #9a1b28;border-radius:calc(var(--u)*36);transform:scale(.777);transform-origin:left center;opacity:.55;transition:transform .35s,opacity .35s}
+#pengalaman #projects>.item.on{transform:none;opacity:1;box-shadow:0 0 calc(var(--u)*70) #9a1b2855}
+#pengalaman #projects .thumb{position:absolute;inset:0;width:auto;height:auto;margin:0;aspect-ratio:auto}
+#pengalaman #projects .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,#100f0db8 68%,#100f0df5)}
+#pengalaman #projects .thumb img{-webkit-user-drag:none}
+#pengalaman #projects .thumb span{display:none}
+#projects>.item>:not(.thumb){position:relative;z-index:1}
+#projects .item .when{margin:0 0 calc(var(--u)*6);min-height:0;font-size:max(10px,calc(var(--u)*11));font-weight:700;color:#b4242c;letter-spacing:.05em}
+#projects .item h3{margin:0 0 calc(var(--u)*8);font-size:max(13px,calc(var(--u)*23));line-height:1.25;color:#fff;letter-spacing:.03em}
+#projects .item p{font-size:max(11px,calc(var(--u)*13.5));color:#fff;letter-spacing:.04em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#projects .item .tags{margin-top:calc(var(--u)*18);gap:calc(var(--u)*8)}
+#projects .item .tags span{border:0;background:none;padding:0 calc(var(--u)*10);font-size:max(10px,calc(var(--u)*11.5));font-weight:700;color:#fff}
+#projects .item .more{margin-top:calc(var(--u)*14);font-size:max(11px,calc(var(--u)*14));text-transform:capitalize;color:#b4242c;letter-spacing:.04em}
+#pengalaman .pv1{left:81.5%;top:0;height:calc(var(--u)*180);width:calc(var(--u)*8)}
+#pengalaman .pv2{left:10%;top:calc(var(--u)*585);bottom:0;width:calc(var(--u)*8)}
+#pengalaman .ph1{left:0;width:41%;top:calc(var(--u)*682);height:calc(var(--u)*8)}
+#pengalaman .hitung{position:absolute;z-index:2;left:6.3%;top:calc(var(--u)*622);display:flex;align-items:center;gap:calc(var(--u)*16);font-size:calc(var(--u)*27);font-weight:600;text-transform:uppercase;color:#fff;letter-spacing:.04em}
+#pengalaman .hitung b{font-size:calc(var(--u)*48);color:#b4242c}
+#pengalaman .panah{left:17.4%;right:17.4%;top:calc(var(--u)*719);border:0;padding:0;background:#bbb;cursor:pointer;z-index:3}
+#pengalaman .panah::before{content:"";position:absolute;inset:-12px 0}
+#pengalaman .swipe{position:absolute;z-index:3;left:85.5%;top:calc(var(--u)*707);border:0;background:none;padding:0;cursor:pointer;color:#fff;font:700 max(11px,calc(var(--u)*16)) Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+@media (max-aspect-ratio:1/1){
+ #after section#pengalaman{height:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:4.5rem 0 1.5rem;scroll-margin-top:0}
+ #pengalaman h2.display{position:static;white-space:normal;padding:0 1.25rem;margin-bottom:.8rem;font-size:2.2rem}
+ #pengalaman #projects{position:static;height:auto;padding:.5rem 16vw .5rem 1.25rem;scroll-padding-left:1.25rem}
+ #pengalaman #projects>.item{flex-basis:calc(100vw - 16vw - 1.25rem);height:min(62svh,480px);padding:1rem;border-radius:22px;transform:scale(.9)}
+ #pengalaman #projects>.item.on{transform:none}
+ #pengalaman .ln{display:none}
+ #pengalaman .hitung{position:static;padding:.8rem 1.25rem 0;font-size:1rem}
+ #pengalaman .hitung b{font-size:1.8rem}
+ #pengalaman .panah{display:none}
+ #pengalaman .swipe{position:static;align-self:flex-end;padding:0 1.25rem;font-size:.85rem}
+ #pengalaman .swipe::after{content:" \25B6"}
+}
+</style>
 </head>
 <body>
 <div id="home">
@@ -310,7 +354,10 @@ section h2.display,.cta h2,.dt{color:#b3161f}
 <a class="arrow" href="#pengalaman" aria-label="Lanjut ke pengalaman"></a>
 </div>
 <div class="wrap">
-  <section id="pengalaman"><span class="tag">Pengalaman</span><h2 class="display">Pengalaman &amp; kegiatan</h2><div class="grid" id="projects"></div></section>
+  <section id="pengalaman"><span class="tag">Pengalaman</span><h2 class="display">Pengalaman &amp; kegiatan</h2><div class="grid" id="projects"></div>
+  <i class="ln pv1"></i><i class="ln pv2"></i><i class="ln ph1"></i>
+  <div class="hitung"><b></b>Pengalaman</div>
+  <button type="button" class="arrow panah" aria-label="Kartu berikutnya"></button><button type="button" class="swipe">Swipe</button></section>
   <section id="pendidikan"><span class="tag">Pendidikan</span><h2 class="display">Jenjang pendidikan</h2><div class="list" id="education"></div></section>
   <section id="keahlian"><span class="tag">Keahlian</span><h2 class="display">Kemampuan saya</h2><div class="skills" id="skills"></div></section>
   <section id="sertifikat"><span class="tag">Sertifikat</span><h2 class="display">Sertifikat saya</h2><div class="certs" id="certs"></div></section>
@@ -364,7 +411,7 @@ function tagHtml(p){ return (p.tags&&p.tags.length) ? "<div class='tags'>"+p.tag
 $("projects").innerHTML = P.map(function(p){
   var ph = p.all, cover = "";
   if (ph.length) cover = "<a class='thumb' href='"+route(p)+"' aria-label='Lihat dokumentasi: "+esc(p.title)+"'><img loading='lazy' alt='' src='"+esc(src(ph[0],"w800"))+"' onerror=\"this.parentNode.style.display='none'\"><span>"+ph.length+" foto</span></a>";
-  return "<article class='item'>"+cover+"<span class='when'>"+esc(p.year)+"</span><h3><a href='"+route(p)+"'>"+esc(p.title)+"</a></h3><p>"+esc(p.desc)+"</p>"+tagHtml(p)+"<a class='more' href='"+route(p)+"'>"+(ph.length?"Lihat dokumentasi":"Lihat detail")+" &rarr;</a></article>";
+  return "<article class='item'>"+cover+"<span class='when'>"+esc(p.year)+"</span><h3><a href='"+route(p)+"'>"+esc(p.title)+"</a></h3><p>"+esc(p.desc)+"</p>"+tagHtml(p)+"<a class='more' href='"+route(p)+"'>"+(ph.length?"Lihat dokumentasi":"Lihat detail")+"</a></article>";
 }).join("");
 
 // halaman detail tiap kegiatan
@@ -761,7 +808,7 @@ var siap=false;
 function mulai(){
   if(siap)return;siap=true;ob.disconnect();
   all(".skills span,.list article").forEach(function(e){e.tabIndex=0;e.setAttribute("role","button")});
-  var g=q("#projects");g.classList.add("stk");kartu=[].slice.call(g.children);ukur();
+  var g=q("#projects");kartu=[];
   addEventListener("resize",ukur);addEventListener("scroll",tumpuk,{passive:true});
   addEventListener("hashchange",function(){setTimeout(ukur,0)});
   new MutationObserver(function(){var l=H.classList.contains("locked");if(l!==terkunci){terkunci=l;ukur()}}).observe(H,{attributes:true});
@@ -809,6 +856,40 @@ setTimeout(function(){H.classList.remove("prep","tunggu")},8000);
   }
   addEventListener("scroll",cek,{passive:true});addEventListener("resize",cek);
   addEventListener("hashchange",function(){setTimeout(cek,60)});addEventListener("load",cek);cek();
+})();
+</script>
+<script>
+(function(){
+  var g=document.getElementById("projects"),sec=document.getElementById("pengalaman"),kini=0,seret=null,geser=false;
+  if(!g)return;
+  function kartu(){return g.children}
+  function tandai(){
+    var k=kartu();if(!k.length||!k[0].offsetWidth)return;
+    kini=Math.max(0,Math.min(k.length-1,Math.round(g.scrollLeft/k[0].offsetWidth)));
+    [].forEach.call(k,function(c,i){c.classList.toggle("on",i===kini)});
+  }
+  function ke(i){var k=kartu();if(k.length)g.scrollTo({left:i*k[0].offsetWidth,behavior:"smooth"})}
+  function maju(){ke((kini+1)%(kartu().length||1))}
+  sec.querySelector(".panah").onclick=sec.querySelector(".swipe").onclick=maju;
+  g.addEventListener("scroll",function(){if(g.offsetWidth)tandai()},{passive:true});
+  /* geser dengan mouse; sentuh sudah ditangani browser */
+  g.addEventListener("pointerdown",function(e){geser=false;if(e.pointerType==="mouse"&&e.button===0)seret={x:e.clientX,l:g.scrollLeft,i:kini}});
+  g.addEventListener("dragstart",function(e){e.preventDefault()});
+  addEventListener("pointermove",function(e){
+    if(!seret)return;var d=e.clientX-seret.x;
+    if(Math.abs(d)>6){geser=true;g.classList.add("tarik")}
+    if(geser)g.scrollLeft=seret.l-d;
+  });
+  addEventListener("pointerup",function(e){
+    if(!seret)return;var d=e.clientX-seret.x,i=seret.i;seret=null;
+    if(!geser)return;g.classList.remove("tarik");
+    ke(Math.max(0,Math.min(kartu().length-1,Math.abs(d)>60?i+(d<0?1:-1):i)));
+  });
+  addEventListener("click",function(e){if(geser&&g.contains(e.target)){e.preventDefault();e.stopPropagation()}geser=false},true);
+  function isi(){sec.querySelector(".hitung b").textContent=kartu().length||"";tandai()}
+  new MutationObserver(isi).observe(g,{childList:true});isi();
+  addEventListener("resize",tandai);
+  addEventListener("hashchange",function(){var i=kini;setTimeout(function(){var k=kartu();if(k.length&&g.offsetWidth){g.scrollLeft=i*k[0].offsetWidth;tandai()}},20)});
 })();
 </script>
 </body>
