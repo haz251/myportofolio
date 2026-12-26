@@ -274,7 +274,10 @@ section h2.display,.cta h2,.dt{color:#b3161f}
 </style>
 <style>
 /* header lengket di halaman setelah cover */
-.dnav.lengket{--u:min(.0732vw,.1302vh);position:fixed;top:0;left:0;right:0;z-index:8;padding:calc(1.6vh + env(safe-area-inset-top,0px)) 8% 1.6vh;background:#100f0df2;visibility:hidden}
+.dnav.lengket{--u:min(.0732vw,.1302vh);position:fixed;top:0;left:0;right:0;z-index:8;padding:calc(1.6vh + env(safe-area-inset-top,0px)) 8% 1.6vh;background:linear-gradient(#100f0d 65%,#100f0d00);visibility:hidden}
+.dnav.lengket:not(.jauh) li:first-child a,.dnav.lengket:not(.jauh) li:nth-child(2)::before{display:none}
+.dnav.lengket.jauh li:nth-child(2)::before{animation:muncul .6s ease both}
+@keyframes muncul{from{opacity:0}}
 .dnav.lengket.tampil{visibility:visible}
 .dnav.lengket a.aktif{text-shadow:0 0 6px #b0151d,0 0 12px #b0151d,0 0 22px #b0151d}
 #after section[id]{scroll-margin-top:3.5rem}
@@ -778,8 +781,25 @@ setTimeout(function(){H.classList.remove("prep","tunggu")},8000);
   asli.style.visibility="hidden"; /* tetap ada supaya tata letak Tentang Saya tidak bergeser */
   document.getElementById("home").appendChild(nav);
   var id=["tentang","pengalaman","pendidikan","keahlian","sertifikat","kontak"];
+  var cover=document.querySelector("#top .dnav");
+  function beranda(ya){
+    if(nav.classList.contains("jauh")===ya)return;
+    var a=[].slice.call(nav.querySelectorAll("a"));
+    var lama=a.map(function(x){return x.getBoundingClientRect()});
+    nav.classList.toggle("jauh",ya);
+    if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+    a.forEach(function(x,i){
+      var r=x.getBoundingClientRect(),o=lama[i];
+      if(!r.width)return;
+      if(!o.width)x.animate([{opacity:0},{opacity:1}],{duration:600,easing:"ease"});
+      else x.animate([{transform:"translate("+(o.left-r.left)+"px,"+(o.top-r.top)+"px)"},{transform:"none"}],{duration:450,easing:"ease"});
+    });
+  }
   function cek(){
-    nav.classList.toggle("tampil",t.offsetHeight>0&&t.getBoundingClientRect().top<=innerHeight*.5);
+    var geser=t.offsetHeight>0&&document.getElementById("top").getBoundingClientRect().top<-2;
+    nav.classList.toggle("tampil",geser);
+    cover.style.visibility=geser?"hidden":"";
+    beranda(geser&&t.getBoundingClientRect().top<=innerHeight*.5);
     var di="";
     id.forEach(function(i){var e=document.getElementById(i);if(e&&e.offsetHeight&&e.getBoundingClientRect().top<=innerHeight*.4)di=i});
     [].forEach.call(nav.querySelectorAll("a"),function(a){
