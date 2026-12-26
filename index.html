@@ -2,6 +2,14 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
+<script>
+(function(){
+  if("scrollRestoration" in history) history.scrollRestoration="manual";
+  var n=performance.getEntriesByType("navigation")[0];
+  if(n && n.type==="reload" && location.hash) history.replaceState(null,"",location.pathname+location.search);
+  addEventListener("load",function(){ if(!location.hash) scrollTo(0,0); });
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Portofolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -149,7 +157,6 @@ html.locked #after,html.locked footer{display:none}
 .slide{--u:min(.0732vw,.1302vh);position:relative;height:100vh;height:100svh;min-height:420px;overflow:hidden;background:radial-gradient(40% 50% at 100% 100%,#66121a,transparent),#100f0d;font-family:Montserrat,system-ui,sans-serif;color:#fff}
 @supports (height:1svh){.slide{--u:min(.0732vw,.1302svh)}}
 .s2{background:radial-gradient(35% 45% at 100% 0,#66121a,transparent),#100f0d}
-.cover1{cursor:pointer}
 .slide a{text-decoration:none}
 .dnav{display:block;padding:0;position:absolute;z-index:5;top:1.6%;left:8%;right:8%}
 .dnav ul{background:none;border:0;backdrop-filter:none;list-style:none;margin:0;padding:0;display:flex;justify-content:space-between;align-items:center}
@@ -263,11 +270,12 @@ section h2.display,.cta h2,.dt,.slide.s2 h2{font-family:AntonioZ,Antonio,sans-se
 .contact a[href*="t.me/"],.links a[href*="t.me/"]{--ic:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA3LjMuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMjU2IDhhMjQ4IDI0OCAwIDEgMCAwIDQ5NiAyNDggMjQ4IDAgMSAwIDAtNDk2ek0zNzEgMTc2LjdjLTMuNyAzOS4yLTE5LjkgMTM0LjQtMjguMSAxNzguMy0zLjUgMTguNi0xMC4zIDI0LjgtMTYuOSAyNS40LTE0LjQgMS4zLTI1LjMtOS41LTM5LjMtMTguNy0yMS44LTE0LjMtMzQuMi0yMy4yLTU1LjMtMzcuMi0yNC41LTE2LjEtOC42LTI1IDUuMy0zOS41IDMuNy0zLjggNjcuMS02MS41IDY4LjMtNjYuNyAuMi0uNyAuMy0zLjEtMS4yLTQuNHMtMy42LS44LTUuMS0uNWMtMi4yIC41LTM3LjEgMjMuNS0xMDQuNiA2OS4xLTkuOSA2LjgtMTguOSAxMC4xLTI2LjkgOS45LTguOS0uMi0yNS45LTUtMzguNi05LjEtMTUuNS01LTI3LjktNy43LTI2LjgtMTYuMyAuNi00LjUgNi43LTkgMTguNC0xMy43IDcyLjMtMzEuNSAxMjAuNS01Mi4zIDE0NC42LTYyLjMgNjguOS0yOC42IDgzLjItMzMuNiA5Mi41LTMzLjggMi4xIDAgNi42IC41IDkuNiAyLjkgMiAxLjcgMy4yIDQuMSAzLjUgNi43IC41IDMuMiAuNiA2LjUgLjQgOS44eiIvPjwvc3ZnPg==)}
 section h2.display,.cta h2,.dt{color:#b3161f}
 .tag{display:none}
+@media (max-aspect-ratio:1/1){.cover1 .all{display:block;position:static;text-align:center;margin:auto 0 0;padding:.6rem;font-size:.8rem}}
 </style>
 </head>
 <body>
 <div id="home">
-<div class="slide cover1" id="top" tabindex="0" aria-label="Cover. Klik untuk lanjut">
+<div class="slide cover1" id="top">
 <nav class="dnav" aria-label="Menu"><ul><li><a href="#pendidikan">Pendidikan</a></li><li><a href="#pengalaman">Pengalaman</a></li><li><a href="#pengalaman">Organisasi</a></li><li><a href="#keahlian">Kemampuan</a></li><li><a href="#keahlian">Keahlian</a></li></ul></nav>
 <svg class="title" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-label="Portofolio" role="img">
 <defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#981b22"/><stop offset=".55" stop-color="#a30f16"/><stop offset="1" stop-color="#4a0d10"/></linearGradient></defs>
@@ -280,7 +288,6 @@ section h2.display,.cta h2,.dt{color:#b3161f}
 <div class="stat"><a href="#pengalaman"><b id="nP">12</b>Pengalaman</a><a href="#keahlian"><b id="nS">23</b>Kemampuan</a><a href="#keahlian"><b id="nK">23</b>Keahlian</a></div>
 <div class="contact"><strong>Contact:</strong><div id="cLinks"><a href="mailto:hzuann@gmail.com">hzuann@gmail.com</a><a href="https://instagram.com/h.zuann" target="_blank" rel="noopener">Instagram.com/h.zuann</a><a href="https://linkedin.com/in/hzuan/" target="_blank" rel="noopener">linkedin.com/in/hzuan/</a></div></div>
 <i class="arrow"></i><a class="all" href="#tentang">View all<br>my information</a>
-<p class="tap">Ketuk layar untuk lanjut</p>
 </div>
 <div id="after">
 <div class="slide s2" id="tentang">
@@ -304,23 +311,6 @@ section h2.display,.cta h2,.dt{color:#b3161f}
   <main id="detail" hidden></main>
   <footer id="foot"></footer>
 </div>
-<script>
-// cover dulu: halaman terkunci sampai layar diklik
-(function(){
-  var r=document.documentElement, c=document.getElementById("top");
-  if (location.hash && location.hash!=="#top") return;
-  if ("scrollRestoration" in history) history.scrollRestoration="manual";
-  r.classList.add("locked"); scrollTo(0,0);
-  function buka(){ r.classList.remove("locked"); }
-  c.addEventListener("click",function(e){
-    var a=e.target.closest("a");
-    if (a){ if (a.getAttribute("href").charAt(0)==="#") buka(); return; }
-    buka(); document.getElementById("tentang").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
-  });
-  c.addEventListener("keydown",function(e){ if (e.target===c && (e.key==="Enter"||e.key===" "||e.key==="ArrowDown")){ e.preventDefault(); c.click(); } });
-  addEventListener("hashchange",buka);
-})();
-</script>
 <script>
 // Data dibaca dari Google Sheet (lihat SHEET_ID di bawah)
 function init(DATA, MAN){
@@ -609,7 +599,7 @@ function rakit(done){
   if(!intro)return done();
   scrollTo(0,0);
   var W=innerWidth,T=innerHeight,warna=["#FFD84D","#4FD1FF","#FFFFFF","#7CFFB2","#FF6B57","#A78BFA","#FF9F43","#3FD6D0"];
-  var els=all("#top .dnav ul,#top .title,#top .me,#top .hai,#cName,#top .role,#cDesc,#top .lets,#top .stat a,#top .contact,#top .ln,#top .arrow,#top .all,#top .tap").filter(function(e){var r=e.getBoundingClientRect();return r.height&&r.width&&r.top<T});
+  var els=all("#top .dnav ul,#top .title,#top .me,#top .hai,#cName,#top .role,#cDesc,#top .lets,#top .stat a,#top .contact,#top .ln,#top .arrow,#top .all").filter(function(e){var r=e.getBoundingClientRect();return r.height&&r.width&&r.top<T});
   var waktu=[],selesai=false,klik=0;
   function nanti(f,ms){waktu.push(setTimeout(f,ms))}
   function buat(cls,css,induk){var d=D.createElement("div");d.className=cls;d.style.cssText=css||"";(induk||lapis).appendChild(d);return d}
