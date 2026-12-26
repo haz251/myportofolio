@@ -291,6 +291,8 @@ section h2.display,.cta h2,.dt{color:#b3161f}
 .bar i{height:12px;border-radius:3px;background:#352424;position:relative;overflow:hidden}
 .bar i.isi::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#981b22,#c9222a);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--d)}
 #level.jalan .bar i.isi::after{transform:none}
+.lv .bukti{display:inline-block;margin:.8rem 1rem 0 0;color:#b4242c;font-weight:700;font-size:.85rem;text-decoration:none}
+.lv small{display:block;margin-top:.7rem;color:var(--muted);font-size:.78rem}
 #zoom h4{margin:1rem 0 .4rem;color:#b4242c;text-align:left;text-transform:uppercase;font-size:.8rem}
 #zoom ul{margin:0;padding-left:1.1rem;text-align:left;font-size:.9rem}
 #zoom li{margin:.25rem 0}
@@ -377,8 +379,8 @@ var CADANGAN=[
   ["Ketua Pelaksana",["Kepemimpinan","Event Management"]],
   ["Narasumber",["Public Speaking"]]
 ];
-// LEVEL (1-5): masih nilai sementara, sesuaikan angkanya.
-var KEAHLIAN=[["Microsoft Word","Rapi dan baik",4],["Microsoft PowerPoint","Rapi dan presisi",4],["Microsoft Excel","Teliti dan hafal rumus",4]];
+// Diisi dari tab Keahlian. Daftar di bawah hanya cadangan.
+var KEAHLIAN=(DATA.keahlian&&DATA.keahlian.length)?DATA.keahlian:[["Microsoft Word","Rapi dan baik",4],["Microsoft PowerPoint","Rapi dan presisi",4],["Microsoft Excel","Teliti dan hafal rumus",4]];
 var SUMBER={};
 P.forEach(function(p){
   var k=p.kemampuan||[];
@@ -388,15 +390,16 @@ P.forEach(function(p){
   });
   k.forEach(function(n){ (SUMBER[n]=SUMBER[n]||[]).push(p); });
 });
+KEAHLIAN.forEach(function(k){k[3]=k[3]||[k[0],"Microsoft Office"];k[3].forEach(function(n){if(S.indexOf(n)<0)S.push(n)})});
 Object.keys(SUMBER).forEach(function(n){ if(S.indexOf(n)<0) S.push(n); });
 window.sumberKemampuan=function(n){
   var pg=(SUMBER[n]||[]).map(function(p){return "<li><a href='"+route(p)+"'>"+esc(p.title)+"</a></li>"}).join("");
-  var ah=KEAHLIAN.filter(function(k){return k[0]===n||n==="Microsoft Office"}).map(function(k){return "<li><a href='#ahli'>"+esc(k[0])+"</a></li>"}).join("");
+  var ah=KEAHLIAN.filter(function(k){return k[3].indexOf(n)>=0}).map(function(k){return "<li><a href='#ahli'>"+esc(k[0])+"</a></li>"}).join("");
   return (pg?"<h4>Pengalaman</h4><ul>"+pg+"</ul>":"")+(ah?"<h4>Keahlian</h4><ul>"+ah+"</ul>":"");
 };
 $("level").innerHTML=KEAHLIAN.map(function(k){
   var kotak="";for(var i=0;i<5;i++)kotak+="<i"+(i<k[2]?" class='isi' style='--d:"+(i*.12)+"s'":"")+"></i>";
-  return "<div class='lv'><h3>"+esc(k[0])+"</h3><p>"+esc(k[1])+"</p><div class='bar' role='img' aria-label='Level "+k[2]+" dari 5'>"+kotak+"</div><span>Level "+k[2]+" dari 5</span></div>";
+  return "<div class='lv'><h3>"+esc(k[0])+"</h3><p>"+esc(k[1])+"</p><div class='bar' role='img' aria-label='Level "+k[2]+" dari 5'>"+kotak+"</div><span>Level "+k[2]+" dari 5</span>"+(k[3].length?"<small>"+k[3].map(esc).join(" \u00b7 ")+"</small>":"")+(k[4]||[]).map(function(u,i,a){return "<a class='bukti' target='_blank' rel='noopener' href='"+esc(u)+"'>Lihat bukti"+(a.length>1?" "+(i+1):"")+" &rarr;</a>"}).join("")+"</div>";
 }).join("");
 new IntersectionObserver(function(e){if(e[0].isIntersecting)$("level").classList.add("jalan")},{threshold:.3}).observe($("level"));
 $("nP").textContent = P.length; $("nS").textContent = S.length; $("nK").textContent = KEAHLIAN.length;
@@ -527,14 +530,17 @@ function tab(nama){
 }
 function daftar(s,re){ return String(s||"").split(re).map(function(x){return x.trim()}).filter(Boolean); }
 function dariSheet(){
-  return Promise.all(["Profil","Pengalaman","Keahlian","Link","Pendidikan","Sertifikat"].map(tab)).then(function(a){
+  return Promise.all(["Profil","Pengalaman","Keahlian","Link","Pendidikan","Sertifikat","Kemampuan"].map(tab)).then(function(a){
     var f={}, tentang=[];
     a[0].forEach(function(x){ if (x.kunci==="tentang") tentang=tentang.concat(daftar(x.isi,/\n+|\|/)); else f[x.kunci]=x.isi; });
     function ada(k){ return function(x){ return x[k]; }; }
     return {
       firstName:f.nama_depan, lastName:f.nama_belakang, nickname:f.nama_panggilan, role:f.peran, label:f.label, email:f.email, photo:driveId(f.foto), about:tentang,
       projects:a[1].filter(ada("judul")).map(function(x){ return {title:x.judul, year:x.periode, desc:x.deskripsi, tags:daftar(x.tag,/,/), url:x.link, mulai:x.mulai, selesai:x.selesai, folder:x.folder_foto, kemampuan:daftar(x.kemampuan,/,/), photos:daftar(x.foto,/[\n,;\s]+/).map(driveId)}; }),
-      skills:a[2].map(function(x){return x.keahlian}).filter(Boolean),
+      // tab Kemampuan = daftar kemampuan; tab Keahlian = nama, level, kemampuan.
+      // Sheet lama (belum ada tab Kemampuan) tetap terbaca dari tab Keahlian.
+      skills:(a[6].some(function(x){return x.kemampuan})?a[6].map(function(x){return x.kemampuan}):a[2].map(function(x){return x.keahlian})).filter(Boolean),
+      keahlian:a[2].filter(function(x){return x.keahlian&&x.level}).map(function(x){return [x.keahlian,x.keterangan||"",Math.max(1,Math.min(5,Math.round(parseFloat(x.level))||1)),daftar(x.kemampuan,/,/),daftar(x.link_bukti,/[,\s]+/).filter(function(u){return /^https?:\/\//i.test(u)})]}),
       links:a[3].filter(ada("url")),
       education:a[4].filter(ada("sekolah")).map(function(x){ return {school:x.sekolah, major:x.jurusan, period:x.periode, desc:x.keterangan}; }),
       certs:a[5].filter(ada("judul")).map(function(x){ return {title:x.judul, desc:x.keterangan, year:x.tahun, file:driveId(x.file_id)}; })
