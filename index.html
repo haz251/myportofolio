@@ -189,7 +189,7 @@ footer{color:var(--muted);font-size:.9rem;padding:1.5rem 0 2.5rem;border-top:1px
   <footer id="foot"></footer>
 </div>
 <script>
-// Data dibaca dari data.json (satu folder dengan file ini)
+// Data dibaca dari Google Sheet (lihat SHEET_ID di bawah)
 function init(DATA, MAN){
 
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -202,7 +202,7 @@ function tgl(x){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(x||"").trim());ret
 var P = (DATA.projects||[]).map(function(p){var a=tgl(p.mulai),b=tgl(p.selesai);
   if(a){var h=new Date();h.setHours(0,0,0,0);p.year=bln(a)+" \u2013 "+((!b||b>=h)?"sekarang":bln(b));}var f=function(t){return String(t).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")};
   p.folder = p.folder || f(p.title);
-  p.all = (MAN && MAN[p.folder] && MAN[p.folder].length) ? MAN[p.folder] : (p.photos || []);
+  p.all = (p.photos && p.photos.length) ? p.photos : ((MAN && MAN[p.folder]) || []);
   return p;}), E = DATA.education||[], S = DATA.skills||[];
 
 $("name").textContent = short;
@@ -211,7 +211,7 @@ $("chip").textContent = DATA.label || "Portofolio";
 $("role").innerHTML = esc(DATA.role).replace(/\{(.+?)\}/,"<mark>$1</mark>");
 document.title = "Portofolio \u2014 " + short;
 
-$("photo").innerHTML = DATA.photo ? "<img alt='Foto "+esc(full)+"' src='"+esc(DATA.photo)+"'>" : "<span aria-hidden='true'>"+esc(short.charAt(0))+"</span>";
+$("photo").innerHTML = DATA.photo ? "<img alt='Foto "+esc(full)+"' src='"+esc(src(DATA.photo,"w800"))+"'>" : "<span aria-hidden='true'>"+esc(short.charAt(0))+"</span>";
 
 $("stats").innerHTML = [[P.length,"pengalaman"],[S.length,"keahlian"],[E.length,"jenjang pendidikan"]]
   .map(function(x){return "<div><b>"+x[0]+"</b><span>"+x[1]+"</span></div>"}).join("");
@@ -310,14 +310,89 @@ $("links").innerHTML = (DATA.links||[]).map(function(l){return "<a href='"+esc(l
 $("foot").textContent = "\u00A9 " + new Date().getFullYear() + " " + full;
 router();
 }
+// ===== SUMBER DATA: tempel ID Google Sheet di sini =====
+var SHEET_ID = "1h8Wp1uZdy69tHFAqkZO0BE-GnXEwJDA7WhwMNcXsnlY";
+// Foto dokumentasi: ID folder "Galeri Kegiatan" dan API key Google Drive
+// (key ini terlihat publik: wajib dibatasi ke situs ini dan hanya Drive API)
+var GALERI_FOLDER_ID = "14iyn3jl7DQJTKDdjpibU76QsapeTHfW-";
+var API_KEY = "AIzaSyCBorFUx3y5aNCelwJJ5wItzlIgO0rC1ko";
+// ========================================================
+// link Google Drive -> ID file; selain itu dibiarkan
+function driveId(u){
+  u = String(u||"").trim();
+  var m = /(?:drive|docs)\.google\.com\/.*?(?:\/d\/|[?&]id=)([\w-]{20,})/.exec(u);
+  return m ? m[1] : u;
+}
+function parseCsv(t){
+  var R=[], r=[], c="", q=false, i, x;
+  for (i=0;i<t.length;i++){ x=t[i];
+    if (q) { if (x!=='"') c+=x; else if (t[i+1]==='"') { c+='"'; i++; } else q=false; }
+    else if (x==='"') q=true;
+    else if (x===",") { r.push(c); c=""; }
+    else if (x==="\n") { r.push(c); R.push(r); r=[]; c=""; }
+    else if (x!=="\r") c+=x;
+  }
+  if (c!=="" || r.length) { r.push(c); R.push(r); }
+  return R;
+}
+// tiap baris jadi objek; nama kolom = kata pertama judul kolom
+function tab(nama){
+  var u="https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:csv&headers=1&sheet="+encodeURIComponent(nama);
+  return fetch(u,{cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error(nama); return r.text(); }).then(function(t){
+    if (t.charAt(0)==="<") throw new Error("Sheet belum dibagikan publik");
+    var R=parseCsv(t), H=(R.shift()||[]).map(function(h){ return h.trim().toLowerCase().split(/[ (]/)[0]; });
+    return R.map(function(r){ var o={}; H.forEach(function(h,i){ o[h]=(r[i]||"").trim(); }); return o; });
+  });
+}
+function daftar(s,re){ return String(s||"").split(re).map(function(x){return x.trim()}).filter(Boolean); }
+function dariSheet(){
+  return Promise.all(["Profil","Pengalaman","Keahlian","Link","Pendidikan","Sertifikat"].map(tab)).then(function(a){
+    var f={}, tentang=[];
+    a[0].forEach(function(x){ if (x.kunci==="tentang") tentang=tentang.concat(daftar(x.isi,/\n+|\|/)); else f[x.kunci]=x.isi; });
+    function ada(k){ return function(x){ return x[k]; }; }
+    return {
+      firstName:f.nama_depan, lastName:f.nama_belakang, nickname:f.nama_panggilan, role:f.peran, label:f.label, email:f.email, photo:driveId(f.foto), about:tentang,
+      projects:a[1].filter(ada("judul")).map(function(x){ return {title:x.judul, year:x.periode, desc:x.deskripsi, tags:daftar(x.tag,/,/), url:x.link, mulai:x.mulai, selesai:x.selesai, folder:x.folder_foto, photos:daftar(x.foto,/[\n,;\s]+/).map(driveId)}; }),
+      skills:a[2].map(function(x){return x.keahlian}).filter(Boolean),
+      links:a[3].filter(ada("url")),
+      education:a[4].filter(ada("sekolah")).map(function(x){ return {school:x.sekolah, major:x.jurusan, period:x.periode, desc:x.keterangan}; }),
+      certs:a[5].filter(ada("judul")).map(function(x){ return {title:x.judul, desc:x.keterangan, year:x.tahun, file:driveId(x.file_id)}; })
+    };
+  });
+}
+
+function isiFolder(id, syarat){
+  var u="https://www.googleapis.com/drive/v3/files?pageSize=1000&orderBy=name_natural&fields=files(id,name)&q="+encodeURIComponent("'"+id+"' in parents and trashed=false and "+syarat)+"&key="+encodeURIComponent(API_KEY);
+  return getJson(u, {files:[]}).then(function(d){ return d.files || []; });
+}
+// hasil: { "nama-folder": [idFoto, ...] }
+function galeriDrive(){
+  var hasil={};
+  if (!GALERI_FOLDER_ID || !API_KEY) return Promise.resolve(hasil);
+  return isiFolder(GALERI_FOLDER_ID,"mimeType='application/vnd.google-apps.folder'").then(function(folders){
+    return Promise.all(folders.map(function(f){
+      return isiFolder(f.id,"mimeType contains 'image/'").then(function(files){
+        if (files.length) hasil[f.name.trim()] = files.map(function(x){ return x.id; });
+      });
+    }));
+  }).then(function(){ return hasil; });
+}
+
 function getJson(u, fallback){
   return fetch(u,{cache:"no-cache"}).then(function(r){ if (!r.ok) throw 0; return r.json(); }).catch(function(){ return fallback; });
 }
-Promise.all([getJson("data.json", null), getJson("foto/manifest.json", {})]).then(function(a){
-  if (!a[0]) throw 0;
-  init(a[0], a[1]);
-}).catch(function(){
-  document.body.insertAdjacentHTML("afterbegin","<p style='padding:2rem;text-align:center'>Data portofolio tidak dapat dimuat. Pastikan file data.json ada di folder yang sama dengan index.html.</p>");
+// Utama: Google Sheet. Cadangan (ID kosong / Sheet gagal dibuka): data.json
+var sumber = !SHEET_ID ? Promise.resolve(null) : dariSheet().catch(function(e){ console.warn("Google Sheet gagal dimuat:", e); return null; });
+sumber.then(function(sheet){
+  return Promise.all([sheet || getJson("data.json", null), getJson("foto/manifest.json", {}), galeriDrive()]).then(function(a){
+    Object.keys(a[2]).forEach(function(k){ if (a[2][k].length) a[1][k] = a[2][k]; });
+    if (!a[0]) throw 0;
+    if (sheet) delete a[1].__sertifikat;
+    init(a[0], a[1]);
+  });
+}).catch(function(e){
+  console.error(e);
+  document.body.insertAdjacentHTML("afterbegin","<p style='padding:2rem;text-align:center'>Data portofolio tidak dapat dimuat. Periksa ID dan akses Google Sheet.</p>");
 });
 
 // Kursor berkerumun: sekawanan panah kecil mengikuti kursor mouse (hanya di perangkat dengan mouse)
