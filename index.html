@@ -236,6 +236,11 @@ $("projects").innerHTML = P.map(function(p){
 }).join("");
 
 // halaman detail tiap kegiatan
+window.shotFail = function(img){
+  var box = img.closest(".shots"), btn = img.parentNode;
+  if (btn && btn.parentNode) btn.parentNode.removeChild(btn);
+  if (box && !box.querySelector(".shot")) box.outerHTML = "<div class='empty'>Dokumentasi untuk kegiatan ini akan segera ditambahkan.</div>";
+};
 var home = $("home"), det = $("detail");
 function showDetail(f){
   var i = -1; P.forEach(function(p,k){ if (p.folder === f) i = k; });
@@ -243,7 +248,7 @@ function showDetail(f){
   var p = P[i], ph = p.all;
   GAL["d"] = {t:p.title, l:ph};
   var nav = "<div class='pn'>"+(P[i-1] ? "<a href='"+route(P[i-1])+"'><small>&larr; Sebelumnya</small>"+esc(P[i-1].title)+"</a>" : "<span></span>")+(P[i+1] ? "<a href='"+route(P[i+1])+"'><small>Berikutnya &rarr;</small>"+esc(P[i+1].title)+"</a>" : "<span></span>")+"</div>";
-  var shots = ph.length ? "<div class='shots'>"+ph.map(function(x,k){ return "<button type='button' class='shot' data-g='d' data-i='"+k+"' aria-label='Perbesar foto "+(k+1)+"'><img loading='lazy' alt='Dokumentasi "+esc(p.title)+" ("+(k+1)+")' src='"+esc(src(x,"w800"))+"' onerror=\"this.parentNode.remove()\"></button>"; }).join("")+"</div>"
+  var shots = ph.length ? "<div class='shots'>"+ph.map(function(x,k){ return "<button type='button' class='shot' data-g='d' data-i='"+k+"' aria-label='Perbesar foto "+(k+1)+"'><img loading='lazy' alt='Dokumentasi "+esc(p.title)+" ("+(k+1)+")' src='"+esc(src(x,"w800"))+"' onerror=\"shotFail(this)\"></button>"; }).join("")+"</div>"
     : "<div class='empty'>Dokumentasi untuk kegiatan ini akan segera ditambahkan.</div>";
   det.innerHTML = "<a class='back' href='#pengalaman'>&larr; Kembali ke pengalaman</a><span class='dwhen'>"+esc(p.year)+"</span><h1 class='display dt'>"+esc(p.title)+"</h1><p class='dlead'>"+esc(p.desc)+"</p>"+tagHtml(p)
     +(p.url ? "<p><a class='more' href='"+esc(p.url)+"' target='_blank' rel='noopener'>Kunjungi tautan &rarr;</a></p>" : "")
