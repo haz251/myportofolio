@@ -357,6 +357,13 @@ section h2.display,.cta h2,.dt,.slide.s2 h2,#pengalaman h2.display{line-height:1
 <script>
 // Data dibaca dari Google Sheet (lihat SHEET_ID di bawah)
 function init(DATA, MAN){
+/* link Drive dibuka sebagai galeri di halaman; link lain tetap dibuka di tab baru */
+function linkBukti(k){
+  var drive=[],lain=[];
+  (k[4]||[]).forEach(function(u){(/^https?:\/\/(drive|docs)\.google\.com\//i.test(u)?drive:lain).push(u)});
+  var h=drive.length?"<a class='bukti galeri' target='_blank' rel='noopener' href='"+esc(drive[0])+"' data-u='"+esc(drive.join(" "))+"' data-t='"+esc(k[0])+"'>Lihat keahlian &rarr;</a>":"";
+  return h+lain.map(function(u,i){return "<a class='bukti' target='_blank' rel='noopener' href='"+esc(u)+"'>Lihat keahlian"+(lain.length>1?" "+(i+1):"")+" &rarr;</a>"}).join("");
+}
 
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function $(id){return document.getElementById(id)}
@@ -418,7 +425,7 @@ window.sumberKemampuan=function(n){
 };
 $("level").innerHTML=KEAHLIAN.map(function(k){
   var kotak="";for(var i=0;i<5;i++)kotak+="<i"+(i<k[2]?" class='isi' style='--d:"+(i*.12)+"s'":"")+"></i>";
-  return "<div class='lv'><h3>"+esc(k[0])+"</h3><p>"+esc(k[1])+"</p><div class='bar' role='img' aria-label='Level "+k[2]+" dari 5'>"+kotak+"</div><span>Level "+k[2]+" dari 5</span>"+(k[3].length?"<small>"+k[3].map(esc).join(" \u00b7 ")+"</small>":"")+(k[4]||[]).map(function(u,i,a){return "<a class='bukti' target='_blank' rel='noopener' href='"+esc(u)+"'>Lihat bukti"+(a.length>1?" "+(i+1):"")+" &rarr;</a>"}).join("")+"</div>";
+  return "<div class='lv'><h3>"+esc(k[0])+"</h3><p>"+esc(k[1])+"</p><div class='bar' role='img' aria-label='Level "+k[2]+" dari 5'>"+kotak+"</div><span>Level "+k[2]+" dari 5</span>"+(k[3].length?"<small>"+k[3].map(esc).join(" \u00b7 ")+"</small>":"")+linkBukti(k)+"</div>";
 }).join("");
 new IntersectionObserver(function(e){if(e[0].isIntersecting)$("level").classList.add("jalan")},{threshold:.3}).observe($("level"));
 $("nP").textContent = P.length; $("nS").textContent = S.length; $("nK").textContent = KEAHLIAN.length;
@@ -497,10 +504,31 @@ var lb = document.createElement("div"); lb.id = "lb"; lb.hidden = true;
 lb.innerHTML = "<button class='x' aria-label='Tutup'>&times;</button><button class='pv' aria-label='Sebelumnya'>&#8249;</button><img alt=''><button class='nx' aria-label='Berikutnya'>&#8250;</button><div class='cp'></div>";
 document.body.appendChild(lb);
 var cur = "", idx = 0;
-function show(){ var g = GAL[cur], l = g.l; lb.querySelector("img").src = src(l[idx],"w1600"); lb.querySelector(".cp").textContent = g.t+(l.length>1?" ("+(idx+1)+"/"+l.length+")":""); }
+function show(){ var g = GAL[cur], l = g.l; lb.querySelector(".pv").hidden = lb.querySelector(".nx").hidden = l.length<2; lb.querySelector("img").src = src(l[idx],"w1600"); lb.querySelector(".cp").textContent = g.t+(l.length>1?" ("+(idx+1)+"/"+l.length+")":""); }
 function step(d){ var n = GAL[cur].l.length; idx = (idx+d+n)%n; show(); }
 document.addEventListener("click",function(e){ var b = e.target.closest ? e.target.closest(".cover,.shot") : null; if (b){ cur = b.getAttribute("data-g"); idx = +(b.getAttribute("data-i")||0); lb.hidden = false; show(); lb.querySelector(".x").focus(); } });
 lb.addEventListener("click",function(e){ var c = e.target.className; if (e.target===lb || c==="x") lb.hidden = true; else if (c==="pv") step(-1); else if (c==="nx") step(1); });
+document.addEventListener("click",function(e){
+  var a=e.target.closest?e.target.closest(".bukti.galeri"):null; if(!a) return; e.preventDefault();
+  var urls=a.getAttribute("data-u").split(" ");
+  Promise.all(urls.map(function(u){
+    var f=/\/folders\/([\w-]+)/.exec(u);
+    if(f) return isiFolder(f[1],"mimeType contains 'image/'").then(function(l){return l.map(function(x){return x.id})});
+    var m=/\/d\/([\w-]+)/.exec(u)||/[?&]id=([\w-]+)/.exec(u);
+    return m?[m[1]]:[];
+  })).then(function(h){
+    var l=[].concat.apply([],h);
+    if(!l.length){ location.href=urls[0]; return; }
+    GAL.bukti={t:a.getAttribute("data-t"),l:l}; cur="bukti"; idx=0; lb.hidden=false; show(); lb.querySelector(".x").focus();
+  });
+});
+/* geser dengan jari atau mouse untuk pindah gambar */
+var mulaiX=null;
+lb.addEventListener("pointerdown",function(e){ mulaiX=e.target.tagName==="BUTTON"?null:e.clientX; });
+lb.addEventListener("pointerup",function(e){ if(mulaiX===null) return; var d=e.clientX-mulaiX; mulaiX=null; if(Math.abs(d)>40 && GAL[cur].l.length>1){ step(d<0?1:-1); lb.dataset.geser="1"; setTimeout(function(){delete lb.dataset.geser},0); } });
+lb.addEventListener("click",function(e){ if(lb.dataset.geser) e.stopImmediatePropagation(); },true);
+lb.addEventListener("dragstart",function(e){ e.preventDefault(); });
+lb.style.touchAction="pinch-zoom";
 document.addEventListener("keydown",function(e){ if (lb.hidden) return; if (e.key==="Escape") lb.hidden = true; if (e.key==="ArrowLeft") step(-1); if (e.key==="ArrowRight") step(1); });
 
 $("education").innerHTML = E.map(function(e){
