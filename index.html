@@ -1106,6 +1106,12 @@ html,body{overflow-x:clip}
 .cover1 .lets,.cover1 .stat,.cover1 .arrow,.cover1 .all{z-index:4}
 }
 @media (prefers-reduced-motion:reduce){.title .silau{display:none}}
+/* Tentang Saya: tinggi foto selalu sama, lebar mengikuti bentuk orangnya */
+@media (min-aspect-ratio:101/100){
+.s2 .p2,.s2 .p3{width:auto;max-width:none;aspect-ratio:auto;transform:translateX(-50%)}
+.s2 .p2{left:18.7%;height:93%}
+.s2 .p3{left:86.4%;height:72.7%}
+}
 </style>
 <script>
 (function(){
