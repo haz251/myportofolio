@@ -86,8 +86,8 @@ h2{font-size:clamp(2rem,4vw,2.8rem);margin:0 0 1.5rem;line-height:1}
 .item h3 a:hover{color:var(--red)}
 .more{display:inline-block;margin-top:.8rem;color:var(--red);font-weight:700;text-decoration:none}
 #detail{padding:2rem 0 4rem}
-.back{display:inline-block;color:var(--muted);text-decoration:none;font-weight:500;margin-bottom:1.5rem}
-.back:hover{color:var(--ink)}
+.back,.kembali{display:inline-block;color:var(--muted);text-decoration:none;font-weight:500;margin-bottom:1.5rem}
+.back:hover,.kembali:hover{color:var(--ink)}
 .dwhen{display:block;color:var(--red);font-weight:500}
 .dt{font-size:clamp(2.2rem,6vw,4.4rem);line-height:1;margin:.3rem 0 1rem;max-width:20ch}
 .dlead{font-size:1.2rem;max-width:44rem;color:#d6d6e4;margin:0 0 1rem}
@@ -357,12 +357,9 @@ section h2.display,.cta h2,.dt,.slide.s2 h2,#pengalaman h2.display{line-height:1
 <script>
 // Data dibaca dari Google Sheet (lihat SHEET_ID di bawah)
 function init(DATA, MAN){
-/* link Drive dibuka sebagai galeri di halaman; link lain tetap dibuka di tab baru */
+/* "Lihat keahlian" membuka halaman detail di website, seperti kegiatan */
 function linkBukti(k){
-  var drive=[],lain=[];
-  (k[4]||[]).forEach(function(u){(/^https?:\/\/(drive|docs)\.google\.com\//i.test(u)?drive:lain).push(u)});
-  var h=drive.length?"<a class='bukti galeri' target='_blank' rel='noopener' href='"+esc(drive[0])+"' data-u='"+esc(drive.join(" "))+"' data-t='"+esc(k[0])+"'>Lihat keahlian &rarr;</a>":"";
-  return h+lain.map(function(u,i){return "<a class='bukti' target='_blank' rel='noopener' href='"+esc(u)+"'>Lihat keahlian"+(lain.length>1?" "+(i+1):"")+" &rarr;</a>"}).join("");
+  return (k[4]||[]).length ? "<a class='bukti' href='#/keahlian/"+KEAHLIAN.indexOf(k)+"'>Lihat keahlian &rarr;</a>" : "";
 }
 
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -465,7 +462,29 @@ function showDetail(f){
     +"<h2 class='display dh'>Dokumentasi</h2>"+shots+nav;
   home.hidden = true; det.hidden = false; document.title = p.title+" \u2014 "+short; window.scrollTo(0,0);
 }
+function showSkill(i){
+  var k = KEAHLIAN[i];
+  if (!k) { location.hash = "#keahlian"; return; }
+  det.innerHTML = "<a class='kembali' href='#keahlian'>&larr; Kembali ke keahlian</a><h1 class='display dt'>"+esc(k[0])+"</h1><p class='dlead'>"+esc(k[1])+"</p><h2 class='display dh'>Dokumentasi</h2><div class='isi'><div class='empty'>Memuat gambar\u2026</div></div>";
+  home.hidden = true; det.hidden = false; document.title = k[0]+" \u2014 "+short; window.scrollTo(0,0);
+  var isi = det.querySelector(".isi"), lain = [];
+  Promise.all((k[4]||[]).map(function(u){
+    var drive = /^https?:\/\/(drive|docs)\.google\.com\//i.test(u);
+    var f = drive && /\/folders\/([\w-]+)/.exec(u), m = drive && (/\/d\/([\w-]+)/.exec(u)||/[?&]id=([\w-]+)/.exec(u));
+    if (f) return isiFolder(f[1],"mimeType contains 'image/'").then(function(l){ if(!l.length) lain.push(u); return l.map(function(x){return x.id}); });
+    if (m) return Promise.resolve([m[1]]);
+    lain.push(u); return Promise.resolve([]);
+  })).then(function(h){
+    if (!isi.isConnected) return;
+    var ph = [].concat.apply([],h);
+    GAL["d"] = {t:k[0], l:ph};
+    isi.innerHTML = (ph.length ? "<div class='shots'>"+ph.map(function(x,n){ return "<button type='button' class='shot' data-g='d' data-i='"+n+"' aria-label='Perbesar foto "+(n+1)+"'><img loading='lazy' alt='"+esc(k[0])+" ("+(n+1)+")' src='"+esc(src(x,"w800"))+"' onerror=\"shotFail(this)\"></button>"; }).join("")+"</div>" : "")
+      + lain.map(function(u){ return "<p><a class='more' target='_blank' rel='noopener' href='"+esc(u)+"'>Buka tautan &rarr;</a></p>"; }).join("");
+  });
+}
 function router(){
+  var s = /^#\/keahlian\/(\d+)$/.exec(location.hash);
+  if (s) { showSkill(+s[1]); return; }
   var h = location.hash, m = /^#\/kegiatan\/(.+)$/.exec(h);
   if (m) { showDetail(decodeURIComponent(m[1])); return; }
   var was = !det.hidden;
@@ -508,20 +527,6 @@ function show(){ var g = GAL[cur], l = g.l; lb.querySelector(".pv").hidden = lb.
 function step(d){ var n = GAL[cur].l.length; idx = (idx+d+n)%n; show(); }
 document.addEventListener("click",function(e){ var b = e.target.closest ? e.target.closest(".cover,.shot") : null; if (b){ cur = b.getAttribute("data-g"); idx = +(b.getAttribute("data-i")||0); lb.hidden = false; show(); lb.querySelector(".x").focus(); } });
 lb.addEventListener("click",function(e){ var c = e.target.className; if (e.target===lb || c==="x") lb.hidden = true; else if (c==="pv") step(-1); else if (c==="nx") step(1); });
-document.addEventListener("click",function(e){
-  var a=e.target.closest?e.target.closest(".bukti.galeri"):null; if(!a) return; e.preventDefault();
-  var urls=a.getAttribute("data-u").split(" ");
-  Promise.all(urls.map(function(u){
-    var f=/\/folders\/([\w-]+)/.exec(u);
-    if(f) return isiFolder(f[1],"mimeType contains 'image/'").then(function(l){return l.map(function(x){return x.id})});
-    var m=/\/d\/([\w-]+)/.exec(u)||/[?&]id=([\w-]+)/.exec(u);
-    return m?[m[1]]:[];
-  })).then(function(h){
-    var l=[].concat.apply([],h);
-    if(!l.length){ location.href=urls[0]; return; }
-    GAL.bukti={t:a.getAttribute("data-t"),l:l}; cur="bukti"; idx=0; lb.hidden=false; show(); lb.querySelector(".x").focus();
-  });
-});
 /* geser dengan jari atau mouse untuk pindah gambar */
 var mulaiX=null;
 lb.addEventListener("pointerdown",function(e){ mulaiX=e.target.tagName==="BUTTON"?null:e.clientX; });
