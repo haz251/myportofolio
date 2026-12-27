@@ -378,6 +378,14 @@ var P = (DATA.projects||[]).map(function(p){var a=tgl(p.mulai),b=tgl(p.selesai);
   return p;}), E = DATA.education||[], S = DATA.skills||[];
 
 document.title = "Portofolio \u2014 " + short;
+// ikon tab: baris "ikon" di tab Link_Foto, kalau kosong pakai foto cover
+var idIkon = DATA.icon || DATA.photo;
+if (idIkon) {
+  var ikon = document.querySelector("link[rel~=icon]") || document.head.appendChild(document.createElement("link"));
+  ikon.rel = "icon";
+  ikon.removeAttribute("type");
+  ikon.href = src(idIkon,"w128");
+}
 
 
 
@@ -646,9 +654,10 @@ function dariSheet(){
     var fotoProfil = cariFotoLink(a[7]||[],"cover") || f.foto;
     var fotoTentang = cariFotoLink(a[7]||[],"tentang saya");
     var fotoTentang2 = cariFotoLink(a[7]||[],"tentang saya 2");
+    var fotoIkon = cariFotoLink(a[7]||[],"ikon");
     function ada(k){ return function(x){ return x[k]; }; }
     return {
-      firstName:f.nama_depan, lastName:f.nama_belakang, nickname:f.nama_panggilan, role:f.peran, label:f.label, email:f.email, photo:driveId(fotoProfil), aboutPhoto:driveId(fotoTentang), aboutPhoto2:driveId(fotoTentang2), about:tentang,
+      firstName:f.nama_depan, lastName:f.nama_belakang, nickname:f.nama_panggilan, role:f.peran, label:f.label, email:f.email, photo:driveId(fotoProfil), aboutPhoto:driveId(fotoTentang), aboutPhoto2:driveId(fotoTentang2), about:tentang, icon:driveId(fotoIkon),
       projects:a[1].filter(ada("judul")).map(function(x){ return {title:x.judul, kategori:x.kategori, year:x.periode, desc:x.deskripsi, tags:daftar(x.tag,/,/), url:x.link, mulai:x.mulai, selesai:x.selesai, folder:x.folder_foto, kemampuan:daftar(x.kemampuan,/,/), photos:daftar(x.foto,/[\n,;\s]+/).map(driveId)}; }),
       // tab Kemampuan = daftar kemampuan; tab Keahlian = nama, level, kemampuan.
       // Sheet lama (belum ada tab Kemampuan) tetap terbaca dari tab Keahlian.
