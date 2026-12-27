@@ -384,7 +384,7 @@ if (idIkon) {
   var ikon = document.querySelector("link[rel~=icon]") || document.head.appendChild(document.createElement("link"));
   ikon.rel = "icon";
   ikon.removeAttribute("type");
-  ikon.href = src(idIkon,"w128");
+  ikon.href = isId(idIkon) ? "https://lh3.googleusercontent.com/d/"+encodeURIComponent(idIkon)+"=s128-rp" : src(idIkon,"w128"); // -rp = PNG, latar transparan tetap
 }
 
 
