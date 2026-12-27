@@ -171,6 +171,7 @@ html.locked #after,html.locked footer{display:none}
 .v2{left:81.4%;top:0;height:30%;width:calc(var(--u)*7)}.h2l{left:61%;right:0;top:11.5%;height:calc(var(--u)*7)}
 .v3{left:27.2%;top:20%;bottom:0;width:calc(var(--u)*7)}.h3l{left:21%;width:31%;top:72.3%;height:calc(var(--u)*7)}
 .me{position:absolute;z-index:2;bottom:0;left:50.4%;height:86.3%;aspect-ratio:1/1;object-fit:cover;object-position:center top;transform:translateX(-50%);-webkit-mask-image:linear-gradient(#000 84%,transparent 99%);mask-image:linear-gradient(#000 84%,transparent 99%)}
+.cover1::after{content:"";position:absolute;z-index:2;left:50.4%;bottom:0;height:86.3%;aspect-ratio:1/1;transform:translateX(-50%);background:linear-gradient(to bottom,#100f0d00 0%,#100f0d 100%);pointer-events:none}
 .intro{position:absolute;z-index:3;left:4%;top:43%;width:calc(var(--u)*420)}
 .hai{display:block;font:400 calc(var(--u)*86)/.8 "Mrs Saint Delafield",cursive;margin-bottom:calc(var(--u)*-18);position:relative}
 .intro h1{margin:0;font-size:calc(var(--u)*86);line-height:1;font-weight:700;color:#c9c9c9;text-transform:uppercase;text-shadow:3px 3px 8px #000}
@@ -199,6 +200,7 @@ html.locked #after,html.locked footer{display:none}
 /* ponsel / layar tegak */
 @media (max-aspect-ratio:1/1){
  .slide{height:auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
+ .cover1::after{display:none}
  .ln,.arrow,.all,.lets{display:none}
  .dnav{position:static;padding:.8rem}
  .dnav ul{flex-wrap:wrap;justify-content:center;gap:.1rem .9rem}
