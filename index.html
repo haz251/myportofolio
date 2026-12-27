@@ -196,7 +196,7 @@ html.locked #after,html.locked footer{display:none}
 .ab p{margin:0}
 .p2,.p3{position:absolute;z-index:2;filter:drop-shadow(0 0 22px #8a101888)}
 .p2{left:.4%;bottom:0;height:93%;aspect-ratio:620 / 895;object-fit:cover;object-position:center top;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
-.p3{left:79.2%;top:19%;height:72.7%}
+.p3{left:79.2%;top:19%;height:72.7%;aspect-ratio:300 / 862;object-fit:cover;object-position:center top}
 /* ponsel / layar tegak */
 @media (max-aspect-ratio:1/1){
  .slide{height:auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
@@ -393,22 +393,39 @@ if (fotoProfil) {
     fotoUtama.referrerPolicy = "no-referrer";
   }
 }
-var fotoTentang = DATA.aboutPhoto ? src(DATA.aboutPhoto,"w1200") : "";
-if (fotoTentang) {
-  var fotoKiri = document.querySelector(".s2 .p2");
-  if (fotoKiri) {
-    fotoKiri.src = fotoTentang;
-    fotoKiri.referrerPolicy = "no-referrer";
-  }
+// Foto Tentang Saya (1:1 dari Sheet): tepi transparan dipotong otomatis
+// supaya posisi orangnya sama dengan desain.
+function pasangFotoTentang(sel, id){
+  var img = document.querySelector(sel);
+  if (!img || !id) return;
+  function cadangan(){ img.referrerPolicy = "no-referrer"; img.src = src(id,"w1200"); }
+  var f = new Image();
+  f.crossOrigin = "anonymous";
+  f.referrerPolicy = "no-referrer";
+  f.onload = function(){
+    try {
+      var w = f.naturalWidth, h = f.naturalHeight, c = document.createElement("canvas");
+      c.width = w; c.height = h;
+      var g = c.getContext("2d");
+      g.drawImage(f,0,0);
+      var d = g.getImageData(0,0,w,h).data, x0 = w, y0 = h, x1 = -1, y1 = -1;
+      for (var y=0;y<h;y++) for (var x=0;x<w;x++) if (d[(y*w+x)*4+3] > 20) {
+        if (x<x0) x0=x; if (x>x1) x1=x; if (y<y0) y0=y; if (y>y1) y1=y;
+      }
+      if (x1 < 0) return cadangan();
+      var o = document.createElement("canvas");
+      o.width = x1-x0+1; o.height = y1-y0+1;
+      o.getContext("2d").drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);
+      img.src = o.toDataURL("image/png");
+      img.style.objectFit = "contain";
+      img.style.objectPosition = "center bottom";
+    } catch(e) { cadangan(); }
+  };
+  f.onerror = cadangan;
+  f.src = isId(id) ? "https://lh3.googleusercontent.com/d/"+encodeURIComponent(id)+"=w1200" : src(id,"w1200");
 }
-var fotoTentangKanan = DATA.aboutPhoto2 ? src(DATA.aboutPhoto2,"w1200") : "";
-if (fotoTentangKanan) {
-  var fotoKanan = document.querySelector(".s2 .p3");
-  if (fotoKanan) {
-    fotoKanan.src = fotoTentangKanan;
-    fotoKanan.referrerPolicy = "no-referrer";
-  }
-}
+pasangFotoTentang(".s2 .p2", DATA.aboutPhoto);
+pasangFotoTentang(".s2 .p3", DATA.aboutPhoto2);
 if (DATA.label) $("cRole").textContent = DATA.label;
 if (DATA.role) $("cDesc").textContent = DATA.role.replace(/[{}]/g,"");
 if ((DATA.about||[]).length) $("cAbout").innerHTML = DATA.about.map(function(t){return "<p>"+esc(t)+"</p>"}).join("");
@@ -1020,6 +1037,13 @@ html,body{overflow-x:clip}
 .pgaris{display:none}
 .pswipe{position:static;translate:0;width:100%;gap:1.2rem;padding:.6rem 6vw}
 .pswipe span{margin:0}
+}
+/* bayangan hitam tetap ada; merah & teks berada di lapisan atasnya */
+@media (min-aspect-ratio:101/100){
+.cover1{background:#100f0d}
+.cover1::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(40% 50% at 100% 100%,#66121a,transparent)}
+.cover1 .ln{z-index:3}
+.cover1 .lets,.cover1 .stat,.cover1 .arrow,.cover1 .all{z-index:4}
 }
 </style>
 <script>
