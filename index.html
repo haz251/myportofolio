@@ -392,10 +392,21 @@ if (fotoProfil) {
     fotoUtama.src = fotoProfil;
     fotoUtama.referrerPolicy = "no-referrer";
   }
-  var fotoTentang = document.querySelector(".s2 .p2");
-  if (fotoTentang) {
-    fotoTentang.src = fotoProfil;
-    fotoTentang.referrerPolicy = "no-referrer";
+}
+var fotoTentang = DATA.aboutPhoto ? src(DATA.aboutPhoto,"w1200") : "";
+if (fotoTentang) {
+  var fotoKiri = document.querySelector(".s2 .p2");
+  if (fotoKiri) {
+    fotoKiri.src = fotoTentang;
+    fotoKiri.referrerPolicy = "no-referrer";
+  }
+}
+var fotoTentangKanan = DATA.aboutPhoto2 ? src(DATA.aboutPhoto2,"w1200") : "";
+if (fotoTentangKanan) {
+  var fotoKanan = document.querySelector(".s2 .p3");
+  if (fotoKanan) {
+    fotoKanan.src = fotoTentangKanan;
+    fotoKanan.referrerPolicy = "no-referrer";
   }
 }
 if (DATA.label) $("cRole").textContent = DATA.label;
@@ -600,11 +611,13 @@ function dariSheet(){
   return Promise.all(["Profil","Pengalaman","Keahlian","Link","Pendidikan","Sertifikat","Kemampuan","Link_Foto"].map(tab)).then(function(a){
     var f={}, tentang=[];
     a[0].forEach(function(x){ if (x.kunci==="tentang") tentang=tentang.concat(daftar(x.isi,/\n+|\|/)); else f[x.kunci]=x.isi; });
-    function cariFotoLink(rows){
+    function cariFotoLink(rows, letak){
       var langsung=["code","foto","foto_profil","fotoprofil","foto_wajah","wajah","profil","profile","foto_utama","utama","link","url","isi","file_id"];
       var kunci=/foto|profil|profile|wajah|utama/;
       for(var i=0;i<rows.length;i++){
         var r=rows[i];
+        var label=String(r.letak||r.lokasi||r.posisi||r.nama||"").toLowerCase().replace(/[_-]+/g," ").replace(/\s+/g," ").trim();
+        if(letak && label!==letak) continue;
         for(var j=0;j<langsung.length;j++){
           if(r[langsung[j]]) return r[langsung[j]];
         }
@@ -613,10 +626,12 @@ function dariSheet(){
       }
       return "";
     }
-    var fotoProfil = cariFotoLink(a[7]||[]) || f.foto;
+    var fotoProfil = cariFotoLink(a[7]||[],"cover") || f.foto;
+    var fotoTentang = cariFotoLink(a[7]||[],"tentang saya");
+    var fotoTentang2 = cariFotoLink(a[7]||[],"tentang saya 2");
     function ada(k){ return function(x){ return x[k]; }; }
     return {
-      firstName:f.nama_depan, lastName:f.nama_belakang, nickname:f.nama_panggilan, role:f.peran, label:f.label, email:f.email, photo:driveId(fotoProfil), about:tentang,
+      firstName:f.nama_depan, lastName:f.nama_belakang, nickname:f.nama_panggilan, role:f.peran, label:f.label, email:f.email, photo:driveId(fotoProfil), aboutPhoto:driveId(fotoTentang), aboutPhoto2:driveId(fotoTentang2), about:tentang,
       projects:a[1].filter(ada("judul")).map(function(x){ return {title:x.judul, kategori:x.kategori, year:x.periode, desc:x.deskripsi, tags:daftar(x.tag,/,/), url:x.link, mulai:x.mulai, selesai:x.selesai, folder:x.folder_foto, kemampuan:daftar(x.kemampuan,/,/), photos:daftar(x.foto,/[\n,;\s]+/).map(driveId)}; }),
       // tab Kemampuan = daftar kemampuan; tab Keahlian = nama, level, kemampuan.
       // Sheet lama (belum ada tab Kemampuan) tetap terbaca dari tab Keahlian.
