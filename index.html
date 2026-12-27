@@ -398,37 +398,42 @@ if (fotoProfil) {
 }
 // Foto Tentang Saya: tepi transparan dipotong, lalu bergantian sesuai daftar di Sheet.
 var JEDA_GANTI = 4000; // milidetik antar pergantian
+// Ambil FILE ASLI lewat Drive API (transparansi utuh); lh3 hanya cadangan.
+// Hasil null = latar tidak transparan / gagal dimuat, jadi tidak ditampilkan (hindari kotak putih).
 function siapkanFoto(id){
-  return new Promise(function(selesai){
-    function cadangan(){
-      var url = src(id,"w1200"), t = new Image();
-      t.referrerPolicy = "no-referrer";
-      t.onload = function(){ selesai({url:url, pas:false}); };
-      t.onerror = function(){ selesai(null); };
-      t.src = url;
+  var sumberFoto = !isId(id) ? [src(id,"w1200")] : [
+    "https://www.googleapis.com/drive/v3/files/"+encodeURIComponent(id)+"?alt=media&key="+encodeURIComponent(API_KEY),
+    "https://lh3.googleusercontent.com/d/"+encodeURIComponent(id)+"=w1200"
+  ];
+  function potong(f){
+    var k = Math.min(1, 1200 / Math.max(f.naturalWidth, f.naturalHeight));
+    var w = Math.round(f.naturalWidth*k), h = Math.round(f.naturalHeight*k), c = document.createElement("canvas");
+    c.width = w; c.height = h;
+    var g = c.getContext("2d");
+    g.drawImage(f,0,0,w,h);
+    var d = g.getImageData(0,0,w,h).data, x0 = w, y0 = h, x1 = -1, y1 = -1;
+    if (d[3] >= 20) return null; // pojok kiri atas tidak transparan
+    for (var y=0;y<h;y++) for (var x=0;x<w;x++) if (d[(y*w+x)*4+3] > 20) {
+      if (x<x0) x0=x; if (x>x1) x1=x; if (y<y0) y0=y; if (y>y1) y1=y;
     }
-    var f = new Image();
-    f.crossOrigin = "anonymous";
-    f.referrerPolicy = "no-referrer";
-    f.onload = function(){
-      try {
-        var w = f.naturalWidth, h = f.naturalHeight, c = document.createElement("canvas");
-        c.width = w; c.height = h;
-        var g = c.getContext("2d");
-        g.drawImage(f,0,0);
-        var d = g.getImageData(0,0,w,h).data, x0 = w, y0 = h, x1 = -1, y1 = -1;
-        for (var y=0;y<h;y++) for (var x=0;x<w;x++) if (d[(y*w+x)*4+3] > 20) {
-          if (x<x0) x0=x; if (x>x1) x1=x; if (y<y0) y0=y; if (y>y1) y1=y;
-        }
-        if (x1 < 0) return cadangan();
-        var o = document.createElement("canvas");
-        o.width = x1-x0+1; o.height = y1-y0+1;
-        o.getContext("2d").drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);
-        selesai({url:o.toDataURL("image/png"), pas:true, bening:d[3]<20});
-      } catch(e) { cadangan(); }
-    };
-    f.onerror = cadangan;
-    f.src = isId(id) ? "https://lh3.googleusercontent.com/d/"+encodeURIComponent(id)+"=w1200" : src(id,"w1200");
+    if (x1 < 0) return null;
+    var o = document.createElement("canvas");
+    o.width = x1-x0+1; o.height = y1-y0+1;
+    o.getContext("2d").drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);
+    return {url:o.toDataURL("image/png")};
+  }
+  return new Promise(function(selesai){
+    (function coba(n){
+      if (n >= sumberFoto.length) { console.warn("Foto tidak bisa dipakai (gagal dimuat / latar tidak transparan):", id); return selesai(null); }
+      var f = new Image(), hasil = null;
+      f.crossOrigin = "anonymous";
+      f.onload = function(){
+        try { hasil = potong(f); } catch(e) {}
+        if (hasil) selesai(hasil); else coba(n+1);
+      };
+      f.onerror = function(){ coba(n+1); };
+      f.src = sumberFoto[n];
+    })(0);
   });
 }
 function putarFoto(sel, daftarId, arah){
@@ -438,9 +443,8 @@ function putarFoto(sel, daftarId, arah){
     var L = hasil.filter(Boolean), i = 0;
     if (!L.length) return;
     function tampil(){
-      img.referrerPolicy = "no-referrer";
-      img.style.objectFit = L[i].pas ? "contain" : "";
-      img.style.objectPosition = L[i].pas ? "center bottom" : "";
+      img.style.objectFit = "contain";
+      img.style.objectPosition = "center bottom";
       img.src = L[i].url;
     }
     tampil();
@@ -466,7 +470,7 @@ putarFoto(".s2 .p3", DATA.aboutKanan || [DATA.aboutPhoto2].filter(Boolean), 1);
 // ikon tab dari Sheet; dipakai hanya kalau latarnya benar-benar transparan
 if (DATA.icon) siapkanFoto(DATA.icon).then(function(h){
   var ikon = document.querySelector("link[rel~=icon]");
-  if (h && h.bening && ikon) ikon.href = h.url;
+  if (h && ikon) ikon.href = h.url;
 });
 if (DATA.label) $("cRole").textContent = DATA.label;
 if (DATA.role) $("cDesc").textContent = DATA.role.replace(/[{}]/g,"");
