@@ -594,7 +594,7 @@ function dariSheet(){
     var f={}, tentang=[];
     a[0].forEach(function(x){ if (x.kunci==="tentang") tentang=tentang.concat(daftar(x.isi,/\n+|\|/)); else f[x.kunci]=x.isi; });
     function cariFotoLink(rows){
-      var langsung=["foto","foto_profil","fotoprofil","foto_wajah","wajah","profil","profile","foto_utama","utama","link","url","isi","file_id"];
+      var langsung=["code","foto","foto_profil","fotoprofil","foto_wajah","wajah","profil","profile","foto_utama","utama","link","url","isi","file_id"];
       var kunci=/foto|profil|profile|wajah|utama/;
       for(var i=0;i<rows.length;i++){
         var r=rows[i];
