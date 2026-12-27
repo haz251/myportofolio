@@ -396,39 +396,78 @@ if (fotoProfil) {
     fotoUtama.referrerPolicy = "no-referrer";
   }
 }
-// Foto Tentang Saya (1:1 dari Sheet): tepi transparan dipotong otomatis
-// supaya posisi orangnya sama dengan desain.
-function pasangFotoTentang(sel, id){
-  var img = document.querySelector(sel);
-  if (!img || !id) return;
-  function cadangan(){ img.referrerPolicy = "no-referrer"; img.src = src(id,"w1200"); }
-  var f = new Image();
-  f.crossOrigin = "anonymous";
-  f.referrerPolicy = "no-referrer";
-  f.onload = function(){
-    try {
-      var w = f.naturalWidth, h = f.naturalHeight, c = document.createElement("canvas");
-      c.width = w; c.height = h;
-      var g = c.getContext("2d");
-      g.drawImage(f,0,0);
-      var d = g.getImageData(0,0,w,h).data, x0 = w, y0 = h, x1 = -1, y1 = -1;
-      for (var y=0;y<h;y++) for (var x=0;x<w;x++) if (d[(y*w+x)*4+3] > 20) {
-        if (x<x0) x0=x; if (x>x1) x1=x; if (y<y0) y0=y; if (y>y1) y1=y;
-      }
-      if (x1 < 0) return cadangan();
-      var o = document.createElement("canvas");
-      o.width = x1-x0+1; o.height = y1-y0+1;
-      o.getContext("2d").drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);
-      img.src = o.toDataURL("image/png");
-      img.style.objectFit = "contain";
-      img.style.objectPosition = "center bottom";
-    } catch(e) { cadangan(); }
-  };
-  f.onerror = cadangan;
-  f.src = isId(id) ? "https://lh3.googleusercontent.com/d/"+encodeURIComponent(id)+"=w1200" : src(id,"w1200");
+// Foto Tentang Saya: tepi transparan dipotong, lalu bergantian sesuai daftar di Sheet.
+var JEDA_GANTI = 4000; // milidetik antar pergantian
+function siapkanFoto(id){
+  return new Promise(function(selesai){
+    function cadangan(){
+      var url = src(id,"w1200"), t = new Image();
+      t.referrerPolicy = "no-referrer";
+      t.onload = function(){ selesai({url:url, pas:false}); };
+      t.onerror = function(){ selesai(null); };
+      t.src = url;
+    }
+    var f = new Image();
+    f.crossOrigin = "anonymous";
+    f.referrerPolicy = "no-referrer";
+    f.onload = function(){
+      try {
+        var w = f.naturalWidth, h = f.naturalHeight, c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        var g = c.getContext("2d");
+        g.drawImage(f,0,0);
+        var d = g.getImageData(0,0,w,h).data, x0 = w, y0 = h, x1 = -1, y1 = -1;
+        for (var y=0;y<h;y++) for (var x=0;x<w;x++) if (d[(y*w+x)*4+3] > 20) {
+          if (x<x0) x0=x; if (x>x1) x1=x; if (y<y0) y0=y; if (y>y1) y1=y;
+        }
+        if (x1 < 0) return cadangan();
+        var o = document.createElement("canvas");
+        o.width = x1-x0+1; o.height = y1-y0+1;
+        o.getContext("2d").drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);
+        selesai({url:o.toDataURL("image/png"), pas:true, bening:d[3]<20});
+      } catch(e) { cadangan(); }
+    };
+    f.onerror = cadangan;
+    f.src = isId(id) ? "https://lh3.googleusercontent.com/d/"+encodeURIComponent(id)+"=w1200" : src(id,"w1200");
+  });
 }
-pasangFotoTentang(".s2 .p2", DATA.aboutPhoto);
-pasangFotoTentang(".s2 .p3", DATA.aboutPhoto2);
+function putarFoto(sel, daftarId, arah){
+  var img = document.querySelector(sel);
+  if (!img || !daftarId.length) return;
+  Promise.all(daftarId.map(siapkanFoto)).then(function(hasil){
+    var L = hasil.filter(Boolean), i = 0;
+    if (!L.length) return;
+    function tampil(){
+      img.referrerPolicy = "no-referrer";
+      img.style.objectFit = L[i].pas ? "contain" : "";
+      img.style.objectPosition = L[i].pas ? "center bottom" : "";
+      img.src = L[i].url;
+    }
+    tampil();
+    if (L.length < 2 || !img.animate) return;
+    var diam = matchMedia("(prefers-reduced-motion:reduce)").matches;
+    var luar = {opacity:0, translate:(diam ? 0 : arah*25)+"% 0"}, dalam = {opacity:1, translate:"0% 0"};
+    setInterval(function(){
+      if (document.hidden) return;
+      var keluar = img.animate([dalam,luar], {duration:600, easing:"ease-in", fill:"forwards"});
+      keluar.onfinish = function(){
+        i = (i+1) % L.length;
+        tampil();
+        img.decode().catch(function(){}).then(function(){
+          img.animate([luar,dalam], {duration:600, easing:"ease-out"});
+          keluar.cancel();
+        });
+      };
+    }, JEDA_GANTI);
+  });
+}
+putarFoto(".s2 .p2", DATA.aboutKiri || [DATA.aboutPhoto].filter(Boolean), -1);
+putarFoto(".s2 .p3", DATA.aboutKanan || [DATA.aboutPhoto2].filter(Boolean), 1);
+// ikon tab dari Sheet; dipakai hanya kalau latarnya benar-benar transparan
+if (DATA.icon) siapkanFoto(DATA.icon).then(function(h){
+  var ikon = document.querySelector("link[rel~=icon]");
+  if (h && h.bening && ikon) ikon.href = h.url;
+});
 if (DATA.label) $("cRole").textContent = DATA.label;
 if (DATA.role) $("cDesc").textContent = DATA.role.replace(/[{}]/g,"");
 if ((DATA.about||[]).length) $("cAbout").innerHTML = DATA.about.map(function(t){return "<p>"+esc(t)+"</p>"}).join("");
@@ -626,33 +665,46 @@ function tab(nama){
     return R.map(function(r){ var o={}; H.forEach(function(h,i){ o[h]=(r[i]||"").trim(); }); return o; });
   });
 }
+// Link_Foto: tabel UTAMA (Letak/isi/Code), tabel kiri, dan tabel kanan.
+// Kolom dicari dari judulnya, jadi boleh dipindah asal judulnya sama.
+function tabFoto(){
+  var u="https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:csv&headers=0&sheet=Link_Foto";
+  return fetch(u,{cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error("Link_Foto"); return r.text(); }).then(function(t){
+    var R=parseCsv(t);
+    function sel(r,k){ return k<0 ? "" : String(R[r][k]||"").trim(); }
+    function cari(judul){
+      for (var r=0;r<R.length;r++) for (var k=0;k<R[r].length;k++)
+        if (String(R[r][k]).trim().toLowerCase().replace(/\s+/g," ")===judul) return {r:r,k:k};
+      return {r:-1,k:-1};
+    }
+    function idBaris(r,code,isi){ var v=sel(r,code.k)||sel(r,isi.k); return v ? driveId(v) : ""; }
+    function daftarFoto(sisi){
+      var code=cari("code "+sisi), isi=cari("isi "+sisi), mulai=Math.max(code.r,isi.r), L=[];
+      if (mulai<0) return L;
+      for (var r=mulai+1;r<R.length;r++){ var id=idBaris(r,code,isi); if (id) L.push(id); }
+      return L;
+    }
+    var letak=cari("letak"), code=cari("code"), isi=cari("isi"), hasil={cover:"",ikon:"",kiri:daftarFoto("kiri"),kanan:daftarFoto("kanan")};
+    if (letak.r>=0) for (var r=letak.r+1;r<R.length;r++){
+      var n=sel(r,letak.k).toLowerCase();
+      if (n==="cover"||n==="ikon") hasil[n]=idBaris(r,code,isi);
+    }
+    return hasil;
+  });
+}
 function daftar(s,re){ return String(s||"").split(re).map(function(x){return x.trim()}).filter(Boolean); }
 function dariSheet(){
-  return Promise.all(["Profil","Pengalaman","Keahlian","Link","Pendidikan","Sertifikat","Kemampuan","Link_Foto"].map(tab)).then(function(a){
+  return Promise.all(["Profil","Pengalaman","Keahlian","Link","Pendidikan","Sertifikat","Kemampuan"].map(tab).concat(tabFoto())).then(function(a){
     var f={}, tentang=[];
     a[0].forEach(function(x){ if (x.kunci==="tentang") tentang=tentang.concat(daftar(x.isi,/\n+|\|/)); else f[x.kunci]=x.isi; });
-    function cariFotoLink(rows, letak){
-      var langsung=["code","foto","foto_profil","fotoprofil","foto_wajah","wajah","profil","profile","foto_utama","utama","link","url","isi","file_id"];
-      var kunci=/foto|profil|profile|wajah|utama/;
-      for(var i=0;i<rows.length;i++){
-        var r=rows[i];
-        var label=String(r.letak||r.lokasi||r.posisi||r.nama||"").toLowerCase().replace(/[_-]+/g," ").replace(/\s+/g," ").trim();
-        if(letak && label!==letak) continue;
-        for(var j=0;j<langsung.length;j++){
-          if(r[langsung[j]]) return r[langsung[j]];
-        }
-        var nilai=Object.keys(r).filter(function(k){ return kunci.test(k) && r[k]; });
-        if(nilai.length) return r[nilai[0]];
-      }
-      return "";
-    }
-    var fotoProfil = cariFotoLink(a[7]||[],"cover") || f.foto;
-    var fotoTentang = cariFotoLink(a[7]||[],"tentang saya");
-    var fotoTentang2 = cariFotoLink(a[7]||[],"tentang saya 2");
-    var fotoIkon = cariFotoLink(a[7]||[],"ikon");
+    var lf = a[7];
+    var fotoProfil = lf.cover || f.foto;
+    var fotoIkon = lf.ikon;
+    var fotoKiri = lf.kiri, fotoKanan = lf.kanan;
+    var fotoTentang = fotoKiri[0] || "", fotoTentang2 = fotoKanan[0] || "";
     function ada(k){ return function(x){ return x[k]; }; }
     return {
-      firstName:f.nama_depan, lastName:f.nama_belakang, nickname:f.nama_panggilan, role:f.peran, label:f.label, email:f.email, photo:driveId(fotoProfil), aboutPhoto:driveId(fotoTentang), aboutPhoto2:driveId(fotoTentang2), about:tentang, icon:driveId(fotoIkon),
+      firstName:f.nama_depan, lastName:f.nama_belakang, nickname:f.nama_panggilan, role:f.peran, label:f.label, email:f.email, photo:driveId(fotoProfil), aboutPhoto:driveId(fotoTentang), aboutPhoto2:driveId(fotoTentang2), about:tentang, icon:driveId(fotoIkon), aboutKiri:fotoKiri, aboutKanan:fotoKanan,
       projects:a[1].filter(ada("judul")).map(function(x){ return {title:x.judul, kategori:x.kategori, year:x.periode, desc:x.deskripsi, tags:daftar(x.tag,/,/), url:x.link, mulai:x.mulai, selesai:x.selesai, folder:x.folder_foto, kemampuan:daftar(x.kemampuan,/,/), photos:daftar(x.foto,/[\n,;\s]+/).map(driveId)}; }),
       // tab Kemampuan = daftar kemampuan; tab Keahlian = nama, level, kemampuan.
       // Sheet lama (belum ada tab Kemampuan) tetap terbaca dari tab Keahlian.
