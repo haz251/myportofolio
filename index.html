@@ -422,7 +422,7 @@ function tagHtml(p){ return (p.tags&&p.tags.length) ? "<div class='tags'>"+p.tag
 $("projects").innerHTML = P.map(function(p){
   var ph = p.all, cover = "";
   if (ph.length) cover = "<a class='thumb' href='"+route(p)+"' aria-label='Lihat dokumentasi: "+esc(p.title)+"'><img loading='lazy' alt='' src='"+esc(src(ph[0],"w1600"))+"' onerror=\"this.parentNode.style.display='none'\"><span>"+ph.length+" foto</span></a>";
-  return "<article class='item' data-kat='"+esc(p.kategori||"")+"'>"+cover+"<span class='when'>"+esc([p.kategori,p.year].filter(Boolean).join(" \u00b7 "))+"</span><h3><a href='"+route(p)+"'>"+esc(p.title)+"</a></h3><p>"+esc(p.desc)+"</p>"+tagHtml(p)+"<a class='more' href='"+route(p)+"'>"+(ph.length?"Lihat Dokumentasi":"Lihat Detail")+"</a></article>";
+  return "<article class='item' data-kat='"+esc(p.kategori||"")+"'>"+cover+(p.kategori?"<span class='kat'>"+esc(p.kategori)+"</span>":"")+"<h3><a href='"+route(p)+"'>"+esc(p.title)+"</a></h3><p>"+esc(p.desc)+"</p>"+tagHtml(p)+"<span class='when'>"+esc(p.year)+"</span><a class='more' href='"+route(p)+"'>"+(ph.length?"Lihat Dokumentasi":"Lihat Detail")+"</a></article>";
 }).join("");
 
 // halaman detail tiap kegiatan
@@ -898,19 +898,21 @@ html,body{overflow-x:clip}
 #pengalaman .item .thumb{position:absolute;z-index:0;inset:0;width:100%;height:100%;margin:0;aspect-ratio:auto}
 #pengalaman .thumb span{display:none}
 #pengalaman .item::after{content:"";position:absolute;inset:45% 0 0;z-index:1;pointer-events:none;background:linear-gradient(#100f0d00,#100f0dd9 50%,#100f0df2)}
-#pengalaman .item .when{font-size:max(10px,calc(var(--u)*11));font-weight:700;color:#b4242c;margin:0 0 calc(var(--u)*8)}
+#pengalaman .item .kat{font-size:max(11px,calc(var(--u)*13));font-weight:700;color:#b4242c;text-transform:uppercase;letter-spacing:.05em;margin:0 0 calc(var(--u)*8)}
+#pengalaman .item .when{font-size:max(10px,calc(var(--u)*11));font-weight:700;color:#b4242c;margin:calc(var(--u)*10) 0 0;min-height:0}
 #pengalaman .item h3{font-size:max(15px,calc(var(--u)*23));line-height:1.25;margin:0 0 calc(var(--u)*8);letter-spacing:.03em}
 #pengalaman .item p{font-size:max(11px,calc(var(--u)*14));color:#eee;letter-spacing:.04em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #pengalaman .tags{margin-top:calc(var(--u)*20);gap:calc(var(--u)*8)}
 #pengalaman .tags span{border:0;background:none;color:#fff;font-weight:700;font-size:max(10px,calc(var(--u)*11))}
 #pengalaman .more{margin-top:calc(var(--u)*14);color:#b4242c;font-size:max(11px,calc(var(--u)*14))}
 .pjml{margin:0;position:absolute;z-index:3;left:6.2%;top:81.5%;display:flex;align-items:center;gap:calc(var(--u)*16);color:#fff;font-weight:700;text-transform:uppercase;font-size:max(13px,calc(var(--u)*28));letter-spacing:.04em}
-.pjml b{color:#981b22;font-size:max(28px,calc(var(--u)*48))}
+.pjml b{font-family:AntonioZ,Antonio,sans-serif;font-weight:700;color:#981b22;font-size:max(28px,calc(var(--u)*48))}
 #pengalaman .item[hidden]{display:none}
 .pkat{position:absolute;z-index:4;right:6%;top:82%;max-width:56%;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:calc(var(--u)*10)}
 .pkat button{cursor:pointer;background:#1a1414;border:1px solid #5c1115;border-radius:99px;color:#fff;padding:.3rem .9rem;font:700 max(11px,calc(var(--u)*14)) Montserrat,system-ui,sans-serif}
 .pkat button[aria-pressed="true"]{background:#981b22;border-color:#c9222a}
-.pgaris{position:absolute;background:#7c0f16;box-shadow:0 0 14px #b0151d;opacity:.75;pointer-events:none}
+.pgaris{position:absolute;filter:drop-shadow(0 0 7px #b0151d);opacity:.75;pointer-events:none}
+.pg1,.pg2{background:linear-gradient(to bottom,#7c0f1600,#7c0f16 50%,#7c0f1600)}.pg3{background:linear-gradient(to right,#7c0f1600,#7c0f16 50%,#7c0f1600)}
 .pg1{left:81.4%;top:0;height:23%;width:calc(var(--u)*7)}.pg2{left:10%;top:77%;height:17%;width:calc(var(--u)*7)}.pg3{left:0;width:41%;top:88.8%;height:calc(var(--u)*7)}
 .pswipe{position:absolute;z-index:3;left:17.4%;right:6%;top:93.6%;translate:0 -50%;display:flex;align-items:center;gap:calc(var(--u)*40);background:none;border:0;padding:.6rem 0;cursor:pointer;color:#fff;font:700 max(11px,calc(var(--u)*16)) Montserrat,system-ui,sans-serif;letter-spacing:.06em}
 .pswipe i{flex:1;height:1px;background:#bbb;position:relative}
