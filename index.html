@@ -422,7 +422,7 @@ function tagHtml(p){ return (p.tags&&p.tags.length) ? "<div class='tags'>"+p.tag
 $("projects").innerHTML = P.map(function(p){
   var ph = p.all, cover = "";
   if (ph.length) cover = "<a class='thumb' href='"+route(p)+"' aria-label='Lihat dokumentasi: "+esc(p.title)+"'><img loading='lazy' alt='' src='"+esc(src(ph[0],"w1600"))+"' onerror=\"this.parentNode.style.display='none'\"><span>"+ph.length+" foto</span></a>";
-  return "<article class='item'>"+cover+"<span class='when'>"+esc(p.year)+"</span><h3><a href='"+route(p)+"'>"+esc(p.title)+"</a></h3><p>"+esc(p.desc)+"</p>"+tagHtml(p)+"<a class='more' href='"+route(p)+"'>"+(ph.length?"Lihat Dokumentasi":"Lihat Detail")+"</a></article>";
+  return "<article class='item' data-kat='"+esc(p.kategori||"")+"'>"+cover+"<span class='when'>"+esc([p.kategori,p.year].filter(Boolean).join(" \u00b7 "))+"</span><h3><a href='"+route(p)+"'>"+esc(p.title)+"</a></h3><p>"+esc(p.desc)+"</p>"+tagHtml(p)+"<a class='more' href='"+route(p)+"'>"+(ph.length?"Lihat Dokumentasi":"Lihat Detail")+"</a></article>";
 }).join("");
 
 // halaman detail tiap kegiatan
@@ -542,7 +542,7 @@ function dariSheet(){
     function ada(k){ return function(x){ return x[k]; }; }
     return {
       firstName:f.nama_depan, lastName:f.nama_belakang, nickname:f.nama_panggilan, role:f.peran, label:f.label, email:f.email, photo:driveId(f.foto), about:tentang,
-      projects:a[1].filter(ada("judul")).map(function(x){ return {title:x.judul, year:x.periode, desc:x.deskripsi, tags:daftar(x.tag,/,/), url:x.link, mulai:x.mulai, selesai:x.selesai, folder:x.folder_foto, kemampuan:daftar(x.kemampuan,/,/), photos:daftar(x.foto,/[\n,;\s]+/).map(driveId)}; }),
+      projects:a[1].filter(ada("judul")).map(function(x){ return {title:x.judul, kategori:x.kategori, year:x.periode, desc:x.deskripsi, tags:daftar(x.tag,/,/), url:x.link, mulai:x.mulai, selesai:x.selesai, folder:x.folder_foto, kemampuan:daftar(x.kemampuan,/,/), photos:daftar(x.foto,/[\n,;\s]+/).map(driveId)}; }),
       // tab Kemampuan = daftar kemampuan; tab Keahlian = nama, level, kemampuan.
       // Sheet lama (belum ada tab Kemampuan) tetap terbaca dari tab Keahlian.
       skills:(a[6].some(function(x){return x.kemampuan})?a[6].map(function(x){return x.kemampuan}):a[2].map(function(x){return x.keahlian})).filter(Boolean),
@@ -906,6 +906,10 @@ html,body{overflow-x:clip}
 #pengalaman .more{margin-top:calc(var(--u)*14);color:#b4242c;font-size:max(11px,calc(var(--u)*14))}
 .pjml{margin:0;position:absolute;z-index:3;left:6.2%;top:81.5%;display:flex;align-items:center;gap:calc(var(--u)*16);color:#fff;font-weight:700;text-transform:uppercase;font-size:max(13px,calc(var(--u)*28));letter-spacing:.04em}
 .pjml b{color:#981b22;font-size:max(28px,calc(var(--u)*48))}
+#pengalaman .item[hidden]{display:none}
+.pkat{position:absolute;z-index:4;right:6%;top:82%;max-width:56%;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:calc(var(--u)*10)}
+.pkat button{cursor:pointer;background:#1a1414;border:1px solid #5c1115;border-radius:99px;color:#fff;padding:.3rem .9rem;font:700 max(11px,calc(var(--u)*14)) Montserrat,system-ui,sans-serif}
+.pkat button[aria-pressed="true"]{background:#981b22;border-color:#c9222a}
 .pgaris{position:absolute;background:#7c0f16;box-shadow:0 0 14px #b0151d;opacity:.75;pointer-events:none}
 .pg1{left:81.4%;top:0;height:23%;width:calc(var(--u)*7)}.pg2{left:10%;top:77%;height:17%;width:calc(var(--u)*7)}.pg3{left:0;width:41%;top:88.8%;height:calc(var(--u)*7)}
 .pswipe{position:absolute;z-index:3;left:17.4%;right:6%;top:93.6%;translate:0 -50%;display:flex;align-items:center;gap:calc(var(--u)*40);background:none;border:0;padding:.6rem 0;cursor:pointer;color:#fff;font:700 max(11px,calc(var(--u)*16)) Montserrat,system-ui,sans-serif;letter-spacing:.06em}
@@ -915,10 +919,11 @@ html,body{overflow-x:clip}
 @media (max-aspect-ratio:1/1){
 #after section#pengalaman{height:auto;min-height:100svh;padding:4.5rem 0 1rem}
 #pengalaman h2.display{position:static;white-space:normal;font-size:11vw;padding:0 6vw .8rem}
-#pengalaman #projects{position:static;height:calc(100svh - 17.5rem);min-height:290px;scroll-padding-left:6vw}
+#pengalaman #projects{position:static;height:calc(100svh - 21rem);min-height:290px;scroll-padding-left:6vw}
 #pengalaman #projects::before{flex-basis:6vw}
 #pengalaman #projects::after{flex-basis:10vw}
 #pengalaman .item{flex-basis:84vw;border-radius:20px;border-left-width:5px;padding:0 1rem 1rem}
+.pkat{position:static;max-width:none;justify-content:flex-start;gap:.4rem;padding:0 6vw .8rem}
 .pjml{position:static;padding:1rem 6vw 0}
 .pgaris{display:none}
 .pswipe{position:static;translate:0;width:100%;gap:1.2rem;padding:.6rem 6vw}
@@ -930,7 +935,7 @@ html,body{overflow-x:clip}
 var s=document.getElementById("pengalaman"),g=document.getElementById("projects");
 if(!s||!g)return;
 var kini=0;
-function kartu(){return [].slice.call(g.querySelectorAll(".item"))}
+function kartu(){return [].slice.call(g.querySelectorAll(".item:not([hidden])"))}
 function pos(c){return c.offsetLeft-kartu()[0].offsetLeft}
 function tandai(){
   if(!g.offsetWidth)return;
@@ -946,6 +951,27 @@ function pasang(){
   s.insertAdjacentHTML("beforeend","<i class='pgaris pg1'></i><i class='pgaris pg2'></i><i class='pgaris pg3'></i><p class='pjml'><b>"+k.length+"</b>Pengalaman</p><button type='button' class='pswipe' aria-label='Kegiatan berikutnya'><i></i><span>SWIPE</span></button>");
   s.querySelector(".pswipe").addEventListener("click",function(){ke((kini+1)%kartu().length)});
   k[0].classList.add("utama");
+  pasangFilter();
+}
+/* sub-cabang: tombol muncul hanya untuk kategori yang ada isinya */
+function pasangFilter(){
+  var semua=[].slice.call(g.querySelectorAll(".item")),ada=[];
+  semua.forEach(function(c){var n=c.getAttribute("data-kat");if(n&&ada.indexOf(n)<0)ada.push(n)});
+  if(!ada.length)return;
+  var urut=["Pekerjaan","Organisasi","Freelance","Narasumber"];
+  ada.sort(function(a,b){return (urut.indexOf(a)+1||9)-(urut.indexOf(b)+1||9)});
+  var bar=document.createElement("div");bar.className="pkat";bar.setAttribute("role","group");bar.setAttribute("aria-label","Jenis pengalaman");
+  [""].concat(ada).forEach(function(n,i){
+    var b=document.createElement("button");b.type="button";b.textContent=n||"Semua";b.setAttribute("aria-pressed",!i);
+    b.addEventListener("click",function(){
+      [].forEach.call(bar.children,function(x){x.setAttribute("aria-pressed",x===b)});
+      semua.forEach(function(c){c.hidden=!!n&&c.getAttribute("data-kat")!==n;c.classList.remove("utama","lewat")});
+      g.scrollTo({left:0,behavior:"instant"});tandai();
+      s.querySelector(".pjml b").textContent=kartu().length;
+    });
+    bar.appendChild(b);
+  });
+  g.parentNode.insertBefore(bar,g);
 }
 g.addEventListener("scroll",tandai,{passive:true});
 /* klik kartu samping: majukan dulu, belum membuka detail */
