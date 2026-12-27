@@ -170,7 +170,7 @@ html.locked #after,html.locked footer{display:none}
 .v1{left:81.4%;top:49%;bottom:0;width:calc(var(--u)*7)}.h1l{left:73%;right:0;top:81%;height:calc(var(--u)*7)}
 .v2{left:81.4%;top:0;height:30%;width:calc(var(--u)*7)}.h2l{left:61%;right:0;top:11.5%;height:calc(var(--u)*7)}
 .v3{left:27.2%;top:20%;bottom:0;width:calc(var(--u)*7)}.h3l{left:21%;width:31%;top:72.3%;height:calc(var(--u)*7)}
-.me{position:absolute;z-index:2;bottom:0;left:50.4%;height:86.3%;transform:translateX(-50%);-webkit-mask-image:linear-gradient(#000 84%,transparent 99%);mask-image:linear-gradient(#000 84%,transparent 99%)}
+.me{position:absolute;z-index:2;bottom:0;left:50.4%;height:86.3%;aspect-ratio:1/1;object-fit:cover;object-position:center top;transform:translateX(-50%);-webkit-mask-image:linear-gradient(#000 84%,transparent 99%);mask-image:linear-gradient(#000 84%,transparent 99%)}
 .intro{position:absolute;z-index:3;left:4%;top:43%;width:calc(var(--u)*420)}
 .hai{display:block;font:400 calc(var(--u)*86)/.8 "Mrs Saint Delafield",cursive;margin-bottom:calc(var(--u)*-18);position:relative}
 .intro h1{margin:0;font-size:calc(var(--u)*86);line-height:1;font-weight:700;color:#c9c9c9;text-transform:uppercase;text-shadow:3px 3px 8px #000}
@@ -205,7 +205,7 @@ html.locked #after,html.locked footer{display:none}
  .dnav li+li::before{display:none}
  .dnav a{font-size:.7rem}
  .title{position:static;flex:none;width:94%;margin:0 3%;height:30vw}
- .me{position:relative;align-self:center;left:auto;bottom:auto;transform:none;height:auto;width:min(92%,52svh);margin-top:-20vw}
+ .me{position:relative;align-self:center;left:auto;bottom:auto;transform:none;height:auto;width:min(92%,52svh);aspect-ratio:1/1;object-position:center top;margin-top:-20vw}
  .intro{position:relative;left:auto;top:auto;width:auto;margin-top:-3rem;padding:0 1.25rem}
  .hai{font-size:3.4rem;margin-bottom:-.8rem}
  .intro h1{font-size:3rem}
@@ -383,6 +383,14 @@ document.title = "Portofolio \u2014 " + short;
 
 // isi slide cover & tentang dari Sheet (teks desain jadi cadangan)
 $("cName").textContent = short;
+var fotoProfil = DATA.photo ? src(DATA.photo,"w1200") : "";
+if (fotoProfil) {
+  var fotoUtama = document.querySelector("#top .me");
+  if (fotoUtama) {
+    fotoUtama.src = fotoProfil;
+    fotoUtama.referrerPolicy = "no-referrer";
+  }
+}
 if (DATA.label) $("cRole").textContent = DATA.label;
 if (DATA.role) $("cDesc").textContent = DATA.role.replace(/[{}]/g,"");
 if ((DATA.about||[]).length) $("cAbout").innerHTML = DATA.about.map(function(t){return "<p>"+esc(t)+"</p>"}).join("");
