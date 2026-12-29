@@ -1022,7 +1022,7 @@ var lewati=false;
 addEventListener("hashchange",function(){zoom.hidden=true});
 D.addEventListener("click",function(e){
   if(e.ctrlKey||e.metaKey||e.shiftKey)return;
-  var t=e.target,a=t.closest("a[href^='#/kegiatan/']"),back=t.closest("#detail .back"),foto=null,chip=t.closest(".skills span,.list article");
+  var t=e.target,a=(t.closest("#pengalaman .item .thumb")?null:t.closest("a[href^='#/kegiatan/']")),back=t.closest("#detail .back"),foto=null,chip=t.closest(".skills span,.list article");
   if(a){
     e.preventDefault();
     var k=a.closest(".item,.card");if(k&&!posisi)posisi={y:scrollY,href:a.getAttribute("href")};
@@ -1842,6 +1842,13 @@ new MutationObserver(pasang).observe(g,{childList:true});pasang();
     if (meta && meta.href) {
       seLink.href = meta.href;
       seLink.textContent = meta.hrefLabel || "Buka file asli";
+      if (/^#\/kegiatan\//.test(meta.href)) {
+        seLink.removeAttribute("target");
+        seLink.removeAttribute("rel");
+      } else {
+        seLink.setAttribute("target", "_blank");
+        seLink.setAttribute("rel", "noopener");
+      }
       seLink.hidden = false;
     } else {
       seLink.hidden = true;
@@ -1945,6 +1952,21 @@ new MutationObserver(pasang).observe(g,{childList:true});pasang();
     }, 450);
   }
 
+  seLink.addEventListener("click", function(e) {
+    var h = seLink.getAttribute("href") || "";
+    if (/^#\/kegiatan\//.test(h)) {
+      e.preventDefault();
+      e.stopPropagation();
+      // Close popup cleanly first, then open detail page
+      overlay.classList.remove("se-open", "se-settled");
+      overlay.hidden = true;
+      if (activeOrigin) activeOrigin.style.visibility = "";
+      activeOrigin = null;
+      activeGallery = null;
+      flying = false;
+      location.hash = h;
+    }
+  });
   seClose.addEventListener("click", closeSharedElement);
   overlay.addEventListener("click", function(e) {
     if (e.target === overlay || e.target.classList.contains("se-stage")) closeSharedElement();
@@ -2001,10 +2023,12 @@ new MutationObserver(pasang).observe(g,{childList:true});pasang();
       return;
     }
 
-    // 2. Pengalaman card photo (clicking the photo opens shared element zoom directly)
-    var expImg = t.closest("#pengalaman .item .thumb img");
-    if (expImg) {
-      var item = expImg.closest(".item");
+    // 2. Pengalaman card photo: Popup Shared Element FIRST, then button opens detail documentation
+    var expThumb = t.closest("#pengalaman .item .thumb");
+    if (expThumb) {
+      var expImg = expThumb.querySelector("img");
+      if (!expImg) return;
+      var item = expThumb.closest(".item");
       e.preventDefault();
       e.stopPropagation();
       var eTitle = (item && item.querySelector("h3") && item.querySelector("h3").textContent) || "";
@@ -2015,8 +2039,8 @@ new MutationObserver(pasang).observe(g,{childList:true});pasang();
         idx: 0,
         title: eTitle,
         sub: eSub,
-        href: "",
-        hrefLabel: ""
+        href: moreLink ? moreLink.getAttribute("href") : "",
+        hrefLabel: "Lihat semua dokumentasi →"
       });
       return;
     }
