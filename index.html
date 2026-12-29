@@ -538,7 +538,7 @@ $("level").innerHTML=KEAHLIAN.map(function(k){
 new IntersectionObserver(function(e){if(e[0].isIntersecting)$("level").classList.add("jalan")},{threshold:.3}).observe($("level"));
 $("nP").textContent = P.length; $("nS").textContent = S.length; $("nK").textContent = KEAHLIAN.length;
 var LK = (DATA.email ? [{label:DATA.email,url:"mailto:"+DATA.email}] : []).concat(DATA.links||[]);
-if (LK.length) $("cLinks").innerHTML = LK.slice(0,3).map(function(l){return "<a href='"+esc(l.url)+"'"+(/^mailto:/.test(l.url)?"":" target='_blank' rel='noopener'")+">"+esc(l.label)+"</a>"}).join("");
+if (LK.length) $("cLinks").innerHTML = LK.slice(0,5).map(function(l){return "<a href='"+esc(l.url)+"'"+(/^mailto:/.test(l.url)?"":" target='_blank' rel='noopener'")+">"+esc(l.label)+"</a>"}).join("");
 
 var GAL = {};
 // id Drive (tanpa "/" dan ".") atau path file di repo, misalnya foto/01/a.jpg
@@ -737,7 +737,16 @@ function dariSheet(){
       // Sheet lama (belum ada tab Kemampuan) tetap terbaca dari tab Keahlian.
       skills:(a[6].some(function(x){return x.kemampuan})?a[6].map(function(x){return x.kemampuan}):a[2].map(function(x){return x.keahlian})).filter(Boolean),
       keahlian:a[2].filter(function(x){return x.keahlian&&x.level}).map(function(x){return [x.keahlian,x.keterangan||"",Math.max(1,Math.min(5,Math.round(parseFloat(x.level))||1)),daftar(x.kemampuan,/,/),daftar(x.link_bukti,/[,\s]+/).filter(function(u){return /^https?:\/\//i.test(u)})]}),
-      links:a[3].filter(ada("url")),
+      links:a[3].filter(ada("url")).map(function(x){
+        var lb=(x.label||"").trim(), u=(x.url||"").trim();
+        var digits=u.replace(/[^0-9]/g,"");
+        if(/what?s?app/i.test(lb) || (/^\+?\d{9,15}$/.test(u.replace(/[\s-]/g,"")) && !/^https?:/i.test(u))){
+          if(/^0/.test(digits)) digits="62"+digits.slice(1);
+          return {label:"WhatsApp", url:/^https?:/i.test(u)?u:"https://wa.me/"+digits};
+        }
+        if(/^tiktok$/i.test(lb)) lb="TikTok";
+        return {label:lb, url:u};
+      }),
       education:a[4].filter(ada("sekolah")).map(function(x){ return {school:x.sekolah, major:x.jurusan, period:x.periode, desc:x.keterangan, kemampuan:daftar(x.kemampuan,/,/)}; }),
       certs:a[5].filter(ada("judul")).map(function(x){ return {title:x.judul, desc:x.keterangan, year:x.tahun, file:driveId(x.file_id)}; })
     };
@@ -986,7 +995,7 @@ var lewati=false;
 addEventListener("hashchange",function(){zoom.hidden=true});
 D.addEventListener("click",function(e){
   if(e.ctrlKey||e.metaKey||e.shiftKey)return;
-  var t=e.target,a=t.closest("a[href^='#/kegiatan/']"),back=t.closest("#detail .back"),foto=t.closest(".cover,.shot"),chip=t.closest(".skills span,.list article");
+  var t=e.target,a=t.closest("a[href^='#/kegiatan/']"),back=t.closest("#detail .back"),foto=null,chip=t.closest(".skills span,.list article");
   if(a){
     e.preventDefault();
     var k=a.closest(".item,.card");if(k&&!posisi)posisi={y:scrollY,href:a.getAttribute("href")};
@@ -1598,6 +1607,899 @@ new MutationObserver(pasang).observe(g,{childList:true});pasang();
   window.addEventListener("beforeunload", function() {
     if (rafId) cancelAnimationFrame(rafId);
   });
+})();
+</script>
+
+
+<!-- ===== Shared Element FLIP + Interactive Stacking Card Deck ===== -->
+<style>
+/* Hide old horizontal swipe bar since Stacking Card Deck handles navigation */
+#pengalaman .pswipe{display:none!important}
+
+/* Stacking Card Deck container - Pengalaman */
+#pengalaman #projects.se-deck{
+  position:absolute!important;
+  left:50%!important;
+  right:auto!important;
+  top:18%!important;
+  transform:translateX(-50%);
+  width:min(88vw,780px)!important;
+  height:58%!important;
+  display:block!important;
+  overflow:visible!important;
+  padding:0!important;
+  scroll-snap-type:none!important;
+}
+#pengalaman #projects.se-deck::before,
+#pengalaman #projects.se-deck::after{display:none!important}
+#pengalaman #projects.se-deck .item{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  flex:none!important;
+  margin:0!important;
+  transform-origin:50% 60%!important;
+  cursor:grab;
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:pan-y;
+  will-change:transform,opacity,filter;
+  transition:transform .48s cubic-bezier(.22,1,.36,1),opacity .42s ease,filter .42s ease,box-shadow .42s ease,border-color .55s ease;
+  box-shadow:0 20px 55px rgba(0,0,0,.58);
+}
+#pengalaman #projects.se-deck .item.se-dragging{
+  cursor:grabbing;
+  transition:none!important;
+}
+#pengalaman #projects.se-deck .item.se-top{
+  box-shadow:0 26px 68px rgba(0,0,0,.72),0 0 0 1px rgba(255,255,255,.08),0 0 28px var(--ac-tint20);
+}
+#pengalaman #projects.se-deck .item.se-back{
+  cursor:pointer;
+}
+#pengalaman #projects.se-deck .item .thumb img{
+  pointer-events:auto;
+  cursor:zoom-in;
+  transition:transform .45s cubic-bezier(.22,1,.36,1);
+}
+#pengalaman #projects.se-deck .item.se-top:hover .thumb img{
+  transform:scale(1.035);
+}
+
+/* Stacking Card Deck container - Sertifikat */
+#sertifikat #certs.se-deck-wrap{
+  position:relative;
+  display:block!important;
+  width:min(92vw,520px);
+  height:min(74vw,430px);
+  margin:2.2rem auto 1rem!important;
+  overflow:visible!important;
+}
+#sertifikat #certs.se-deck-wrap .cert{
+  position:absolute!important;
+  inset:0!important;
+  margin:0!important;
+  display:flex;
+  flex-direction:column;
+  background:var(--panel);
+  border:1px solid var(--red-dim);
+  border-top:4px solid var(--red);
+  border-radius:20px;
+  overflow:hidden;
+  transform-origin:50% 60%;
+  cursor:grab;
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:pan-y;
+  will-change:transform,opacity,filter;
+  transition:transform .48s cubic-bezier(.22,1,.36,1),opacity .42s ease,filter .42s ease,box-shadow .42s ease,border-color .55s ease,background .55s ease;
+  box-shadow:0 18px 46px rgba(0,0,0,.55);
+}
+#sertifikat #certs.se-deck-wrap .cert.se-dragging{
+  cursor:grabbing;
+  transition:none!important;
+}
+#sertifikat #certs.se-deck-wrap .cert.se-top{
+  box-shadow:0 24px 62px rgba(0,0,0,.7),0 0 26px var(--ac-tint20);
+}
+#sertifikat #certs.se-deck-wrap .cert.se-back{
+  cursor:pointer;
+}
+#sertifikat #certs.se-deck-wrap .cert .cover{
+  flex:1 1 auto;
+  min-height:0;
+  width:100%;
+  aspect-ratio:auto!important;
+  display:block;
+  padding:0;
+  border:0;
+  background:#0a0a0c;
+  overflow:hidden;
+  cursor:zoom-in;
+}
+#sertifikat #certs.se-deck-wrap .cert .cover img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .45s cubic-bezier(.22,1,.36,1);
+}
+#sertifikat #certs.se-deck-wrap .cert.se-top .cover:hover img{
+  transform:scale(1.04);
+}
+#sertifikat #certs.se-deck-wrap .cert>div{
+  flex:0 0 auto;
+  padding:.95rem 1.2rem 1.05rem;
+  background:var(--panel);
+  transition:background .55s ease;
+}
+
+/* Deck Navigation Controls */
+.se-nav{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  margin:1.25rem auto 0;
+  position:relative;
+  z-index:12;
+  font-family:Montserrat,system-ui,sans-serif;
+}
+#pengalaman .se-nav{
+  position:absolute;
+  left:50%;
+  top:79.5%;
+  transform:translateX(-50%);
+  margin:0;
+}
+.se-btn{
+  appearance:none;
+  width:42px;
+  height:42px;
+  border-radius:999px;
+  border:1px solid var(--red-dim);
+  background:rgba(16,15,13,.82);
+  color:#fff;
+  font:700 22px/1 Montserrat,sans-serif;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  transition:background .25s ease,border-color .55s ease,transform .2s ease,box-shadow .3s ease;
+}
+.se-btn:hover{
+  background:var(--ac-mid);
+  border-color:var(--red);
+  box-shadow:0 0 16px var(--ac-tint20);
+  transform:scale(1.06);
+}
+.se-btn:active{transform:scale(.95)}
+.se-pill{
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  padding:5px 14px;
+  border-radius:999px;
+  background:rgba(16,15,13,.76);
+  border:1px solid var(--line);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  transition:border-color .55s ease;
+}
+.se-count{
+  font:700 12px/1.2 Montserrat,sans-serif;
+  letter-spacing:.08em;
+  color:#fff;
+}
+.se-count b{color:var(--ac-text);transition:color .55s ease}
+.se-hint{
+  font:600 9.5px/1.25 Montserrat,sans-serif;
+  letter-spacing:.05em;
+  color:var(--muted);
+  white-space:nowrap;
+}
+
+/* Mobile responsive adjustments for Stacking Card Deck */
+@media (max-aspect-ratio:1/1){
+  #pengalaman #projects.se-deck{
+    position:relative!important;
+    left:auto!important;
+    top:auto!important;
+    transform:none!important;
+    width:82vw!important;
+    height:min(104vw,430px)!important;
+    margin:1.2rem auto 1rem!important;
+  }
+  #pengalaman .se-nav{
+    position:static!important;
+    transform:none!important;
+    margin:.6rem auto 1rem!important;
+  }
+  #sertifikat #certs.se-deck-wrap{
+    width:82vw;
+    height:min(88vw,380px);
+    margin:1.4rem auto .8rem!important;
+  }
+}
+
+/* Shared Element FLIP Overlay & Flying Clone */
+#seOverlay{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background:rgba(6,6,8,.88);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .32s cubic-bezier(.22,1,.36,1);
+}
+#seOverlay.se-open{
+  opacity:1;
+  pointer-events:auto;
+}
+#seOverlay[hidden]{display:none!important}
+.se-stage{
+  position:relative;
+  max-width:min(92vw,1080px);
+  max-height:78vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.se-stage img{
+  display:block;
+  max-width:min(92vw,1080px);
+  max-height:78vh;
+  width:auto;
+  height:auto;
+  border-radius:16px;
+  box-shadow:0 30px 90px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.1);
+  opacity:0;
+  transition:opacity .18s ease;
+}
+#seOverlay.se-settled .se-stage img{opacity:1}
+.se-close{
+  position:fixed;
+  top:18px;
+  right:20px;
+  z-index:10002;
+  width:44px;
+  height:44px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.22);
+  background:rgba(16,15,13,.8);
+  color:#fff;
+  font:400 28px/1 sans-serif;
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  transition:background .2s ease,border-color .35s ease,transform .2s ease;
+}
+.se-close:hover{background:var(--ac-mid);border-color:var(--red);transform:scale(1.08)}
+.se-gnav{
+  position:fixed;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:10002;
+  width:46px;
+  height:46px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.2);
+  background:rgba(16,15,13,.75);
+  color:#fff;
+  font:400 30px/1 sans-serif;
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  transition:background .2s ease,transform .2s ease;
+}
+.se-gnav:hover{background:var(--ac-mid);transform:translateY(-50%) scale(1.08)}
+.se-gnav[hidden]{display:none!important}
+.se-gprev{left:18px}
+.se-gnext{right:18px}
+.se-meta{
+  margin-top:16px;
+  max-width:min(90vw,780px);
+  text-align:center;
+  color:#fff;
+  font-family:Montserrat,system-ui,sans-serif;
+  opacity:0;
+  transform:translateY(10px);
+  transition:opacity .28s ease .12s,transform .32s cubic-bezier(.22,1,.36,1) .12s;
+}
+#seOverlay.se-open .se-meta{opacity:1;transform:translateY(0)}
+.se-meta h3{margin:0 0 4px;font-size:clamp(15px,2.2vw,21px);font-weight:700;letter-spacing:.02em}
+.se-meta p{margin:0;color:#d6d1d1;font-size:clamp(12px,1.4vw,14px)}
+.se-meta a{display:inline-block;margin-top:8px;color:var(--ac-text);font-weight:700;font-size:13px;text-decoration:none}
+.se-meta a:hover{text-decoration:underline}
+
+.se-ghost{
+  position:fixed;
+  z-index:10001;
+  object-fit:cover;
+  pointer-events:none;
+  margin:0;
+  box-shadow:0 28px 80px rgba(0,0,0,.78);
+  will-change:transform,width,height,left,top,border-radius,opacity;
+  transition:left .44s cubic-bezier(.22,1,.36,1),top .44s cubic-bezier(.22,1,.36,1),width .44s cubic-bezier(.22,1,.36,1),height .44s cubic-bezier(.22,1,.36,1),border-radius .44s cubic-bezier(.22,1,.36,1),opacity .26s ease;
+}
+@media (prefers-reduced-motion:reduce){
+  .se-ghost,#seOverlay,.se-meta,#pengalaman #projects.se-deck .item,#sertifikat #certs.se-deck-wrap .cert{transition:none!important}
+}
+</style>
+
+<div id="seOverlay" hidden aria-modal="true" role="dialog" aria-label="Pratinjau foto">
+  <button type="button" class="se-close" id="seClose" aria-label="Tutup">&times;</button>
+  <button type="button" class="se-gnav se-gprev" id="sePrev" aria-label="Foto sebelumnya" hidden>&#8249;</button>
+  <button type="button" class="se-gnav se-gnext" id="seNext" aria-label="Foto berikutnya" hidden>&#8250;</button>
+  <div class="se-stage"><img id="seBigImg" alt=""></div>
+  <div class="se-meta"><h3 id="seTitle"></h3><p id="seSub"></p><a id="seLink" href="#" target="_blank" rel="noopener" hidden>Buka file asli</a></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* -------------------------------------------------
+   * 1. SHARED ELEMENT FLIP LIGHTBOX
+   * ------------------------------------------------- */
+  var overlay = document.getElementById("seOverlay");
+  var bigImg = document.getElementById("seBigImg");
+  var seTitle = document.getElementById("seTitle");
+  var seSub = document.getElementById("seSub");
+  var seLink = document.getElementById("seLink");
+  var seClose = document.getElementById("seClose");
+  var sePrev = document.getElementById("sePrev");
+  var seNext = document.getElementById("seNext");
+
+  var activeOrigin = null;
+  var activeGallery = null;
+  var activeGalIdx = 0;
+  var flying = false;
+  var justDragged = false;
+
+  function computeTargetRect(natW, natH) {
+    var maxW = Math.min(window.innerWidth * 0.92, 1080);
+    var maxH = window.innerHeight * 0.78;
+    var ratio = (natW && natH) ? (natW / natH) : (4 / 3);
+    var w = maxW, h = w / ratio;
+    if (h > maxH) {
+      h = maxH;
+      w = h * ratio;
+    }
+    return {
+      left: (window.innerWidth - w) / 2,
+      top: Math.max(24, (window.innerHeight - h) / 2 - 22),
+      width: w,
+      height: h
+    };
+  }
+
+  function updateGalView() {
+    if (!activeGallery || !activeGallery.l || !activeGallery.l.length) return;
+    var item = activeGallery.l[activeGalIdx];
+    var fullUrl = (typeof src === "function") ? src(item, "w1600") : item;
+    bigImg.src = fullUrl;
+    seTitle.textContent = activeGallery.t || "";
+    seSub.textContent = activeGallery.l.length > 1 ? ("Foto " + (activeGalIdx + 1) + " / " + activeGallery.l.length) : (activeGallery.sub || "");
+    if (activeGallery.file) {
+      seLink.href = activeGallery.file;
+      seLink.hidden = false;
+    } else {
+      seLink.hidden = true;
+    }
+    var multi = activeGallery.l.length > 1;
+    sePrev.hidden = !multi;
+    seNext.hidden = !multi;
+  }
+
+  function openSharedElement(imgEl, meta) {
+    if (!imgEl || flying || !overlay) return;
+    flying = true;
+    activeOrigin = imgEl;
+    activeGallery = meta && meta.gallery ? meta.gallery : null;
+    activeGalIdx = meta && typeof meta.idx === "number" ? meta.idx : 0;
+
+    var fromRect = imgEl.getBoundingClientRect();
+    var cs = window.getComputedStyle(imgEl);
+    var fromRadius = cs.borderRadius || "14px";
+    var previewSrc = imgEl.currentSrc || imgEl.src;
+
+    bigImg.src = (activeGallery && activeGallery.l && activeGallery.l[activeGalIdx] && typeof src === "function")
+      ? src(activeGallery.l[activeGalIdx], "w1600")
+      : previewSrc;
+
+    seTitle.textContent = (activeGallery && activeGallery.t) || (meta && meta.title) || "";
+    seSub.textContent = (activeGallery && activeGallery.l && activeGallery.l.length > 1)
+      ? ("Foto " + (activeGalIdx + 1) + " / " + activeGallery.l.length)
+      : ((meta && meta.sub) || "");
+    if (meta && meta.href) {
+      seLink.href = meta.href;
+      seLink.textContent = meta.hrefLabel || "Buka file asli";
+      seLink.hidden = false;
+    } else {
+      seLink.hidden = true;
+    }
+    var multi = !!(activeGallery && activeGallery.l && activeGallery.l.length > 1);
+    sePrev.hidden = !multi;
+    seNext.hidden = !multi;
+
+    overlay.hidden = false;
+    overlay.classList.remove("se-settled");
+
+    if (reduceMotion) {
+      overlay.classList.add("se-open", "se-settled");
+      flying = false;
+      seClose.focus();
+      return;
+    }
+
+    var toRect = computeTargetRect(imgEl.naturalWidth || fromRect.width, imgEl.naturalHeight || fromRect.height);
+
+    var ghost = document.createElement("img");
+    ghost.className = "se-ghost";
+    ghost.src = previewSrc;
+    ghost.style.left = fromRect.left + "px";
+    ghost.style.top = fromRect.top + "px";
+    ghost.style.width = fromRect.width + "px";
+    ghost.style.height = fromRect.height + "px";
+    ghost.style.borderRadius = fromRadius;
+    document.body.appendChild(ghost);
+
+    // Hide origin slightly while flying
+    var prevVis = imgEl.style.visibility;
+    imgEl.style.visibility = "hidden";
+
+    // Force reflow then fly
+    ghost.getBoundingClientRect();
+    requestAnimationFrame(function() {
+      overlay.classList.add("se-open");
+      ghost.style.left = toRect.left + "px";
+      ghost.style.top = toRect.top + "px";
+      ghost.style.width = toRect.width + "px";
+      ghost.style.height = toRect.height + "px";
+      ghost.style.borderRadius = "16px";
+    });
+
+    setTimeout(function() {
+      overlay.classList.add("se-settled");
+      ghost.remove();
+      imgEl.style.visibility = prevVis;
+      flying = false;
+      seClose.focus();
+    }, 460);
+  }
+
+  function closeSharedElement() {
+    if (!overlay || overlay.hidden || flying) return;
+    flying = true;
+
+    if (reduceMotion || !activeOrigin || !document.body.contains(activeOrigin)) {
+      overlay.classList.remove("se-open", "se-settled");
+      setTimeout(function() { overlay.hidden = true; flying = false; }, 220);
+      return;
+    }
+
+    var toRect = activeOrigin.getBoundingClientRect();
+    var fromRect = bigImg.getBoundingClientRect();
+    var cs = window.getComputedStyle(activeOrigin);
+    var toRadius = cs.borderRadius || "14px";
+
+    var ghost = document.createElement("img");
+    ghost.className = "se-ghost";
+    ghost.src = bigImg.currentSrc || bigImg.src;
+    ghost.style.left = fromRect.left + "px";
+    ghost.style.top = fromRect.top + "px";
+    ghost.style.width = fromRect.width + "px";
+    ghost.style.height = fromRect.height + "px";
+    ghost.style.borderRadius = "16px";
+    document.body.appendChild(ghost);
+
+    var prevVis = activeOrigin.style.visibility;
+    activeOrigin.style.visibility = "hidden";
+    overlay.classList.remove("se-settled");
+
+    ghost.getBoundingClientRect();
+    requestAnimationFrame(function() {
+      overlay.classList.remove("se-open");
+      ghost.style.left = toRect.left + "px";
+      ghost.style.top = toRect.top + "px";
+      ghost.style.width = toRect.width + "px";
+      ghost.style.height = toRect.height + "px";
+      ghost.style.borderRadius = toRadius;
+    });
+
+    setTimeout(function() {
+      ghost.remove();
+      if (activeOrigin) activeOrigin.style.visibility = prevVis;
+      overlay.hidden = true;
+      activeOrigin = null;
+      activeGallery = null;
+      flying = false;
+    }, 450);
+  }
+
+  seClose.addEventListener("click", closeSharedElement);
+  overlay.addEventListener("click", function(e) {
+    if (e.target === overlay || e.target.classList.contains("se-stage")) closeSharedElement();
+  });
+  sePrev.addEventListener("click", function(e) {
+    e.stopPropagation();
+    if (!activeGallery || !activeGallery.l) return;
+    activeGalIdx = (activeGalIdx - 1 + activeGallery.l.length) % activeGallery.l.length;
+    updateGalView();
+  });
+  seNext.addEventListener("click", function(e) {
+    e.stopPropagation();
+    if (!activeGallery || !activeGallery.l) return;
+    activeGalIdx = (activeGalIdx + 1) % activeGallery.l.length;
+    updateGalView();
+  });
+  document.addEventListener("keydown", function(e) {
+    if (!overlay || overlay.hidden) return;
+    if (e.key === "Escape") { e.preventDefault(); closeSharedElement(); }
+    else if (e.key === "ArrowLeft" && !sePrev.hidden) sePrev.click();
+    else if (e.key === "ArrowRight" && !seNext.hidden) seNext.click();
+  });
+
+  // Capture clicks on photos in Pengalaman, Sertifikat, and Detail gallery
+  document.addEventListener("click", function(e) {
+    if (justDragged) {
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
+    var t = e.target;
+    if (!t || !t.closest) return;
+
+    // 1. Sertifikat cover photo
+    var certBtn = t.closest("#sertifikat .cert .cover");
+    if (certBtn) {
+      var cImg = certBtn.querySelector("img");
+      if (!cImg) return;
+      e.preventDefault();
+      e.stopPropagation();
+      var gKey = certBtn.getAttribute("data-g");
+      var card = certBtn.closest(".cert");
+      var title = (card && card.querySelector("h3") && card.querySelector("h3").textContent) || "";
+      var sub = (card && card.querySelector("p") && card.querySelector("p").textContent) || "";
+      var goLink = card && card.querySelector("a.go");
+      openSharedElement(cImg, {
+        gallery: (typeof GAL !== "undefined" && gKey && GAL[gKey]) ? GAL[gKey] : null,
+        idx: 0,
+        title: title,
+        sub: sub,
+        href: goLink ? goLink.href : "",
+        hrefLabel: "Buka file sertifikat"
+      });
+      return;
+    }
+
+    // 2. Pengalaman card photo (clicking the photo opens shared element zoom directly)
+    var expImg = t.closest("#pengalaman .item .thumb img");
+    if (expImg) {
+      var item = expImg.closest(".item");
+      // Only trigger zoom if this is the top active card in the deck
+      if (item && item.classList.contains("se-back")) return;
+      e.preventDefault();
+      e.stopPropagation();
+      var eTitle = (item && item.querySelector("h3") && item.querySelector("h3").textContent) || "";
+      var eSub = (item && item.querySelector(".when") && item.querySelector(".when").textContent) || "";
+      var moreLink = item && item.querySelector("a[href^='#/kegiatan/']");
+      openSharedElement(expImg, {
+        gallery: { t: eTitle, l: [expImg.currentSrc || expImg.src] },
+        idx: 0,
+        title: eTitle,
+        sub: eSub,
+        href: "",
+        hrefLabel: ""
+      });
+      return;
+    }
+
+    // 3. Detail view shot
+    var shotBtn = t.closest("#detail .shot");
+    if (shotBtn) {
+      var sImg = shotBtn.querySelector("img");
+      if (!sImg) return;
+      e.preventDefault();
+      e.stopPropagation();
+      var sgKey = shotBtn.getAttribute("data-g");
+      var sIdx = +(shotBtn.getAttribute("data-i") || 0);
+      openSharedElement(sImg, {
+        gallery: (typeof GAL !== "undefined" && sgKey && GAL[sgKey]) ? GAL[sgKey] : null,
+        idx: sIdx
+      });
+    }
+  }, true);
+
+  /* -------------------------------------------------
+   * 2. INTERACTIVE 3D STACKING CARD DECK
+   * ------------------------------------------------- */
+  function createStackDeck(container, cardSelector, opts) {
+    if (!container || container.__seDeck) return container && container.__seDeck;
+    var deckClass = opts.deckClass || "se-deck";
+    container.classList.add(deckClass);
+
+    var index = 0;
+    var isDragging = false;
+    var startX = 0, startY = 0, curDx = 0;
+    var activeCard = null;
+    var draggedMoved = false;
+
+    // Create navigation controls
+    var nav = document.createElement("div");
+    nav.className = "se-nav";
+    nav.innerHTML =
+      '<button type="button" class="se-btn se-prev" aria-label="Kartu sebelumnya">&#8249;</button>' +
+      '<div class="se-pill"><span class="se-count"><b>1</b> / 1</span><span class="se-hint">Geser kiri/kanan · Klik foto</span></div>' +
+      '<button type="button" class="se-btn se-next" aria-label="Kartu berikutnya">&#8250;</button>';
+
+    if (opts.insertAfter && container.parentNode) {
+      container.parentNode.insertBefore(nav, container.nextSibling);
+    }
+
+    var countEl = nav.querySelector(".se-count");
+    var prevBtn = nav.querySelector(".se-prev");
+    var nextBtn = nav.querySelector(".se-next");
+
+    function getCards() {
+      var all = Array.prototype.slice.call(container.querySelectorAll(cardSelector));
+      return all.filter(function(el) { return !el.hidden && el.style.display !== "none"; });
+    }
+
+    function applyTransforms(dragDx) {
+      var cards = getCards();
+      var n = cards.length;
+      if (!n) {
+        nav.style.display = "none";
+        return;
+      }
+      nav.style.display = "";
+      if (index >= n) index = 0;
+      if (index < 0) index = n - 1;
+      var nextCount = "<b>" + (index + 1) + "</b> / " + n; if (countEl.innerHTML !== nextCount) countEl.innerHTML = nextCount;
+
+      var progress = Math.min(1, Math.abs(dragDx || 0) / 160);
+      var mobile = window.innerWidth <= window.innerHeight;
+      var stepX = mobile ? 18 : 38;
+      var stepY = mobile ? 9 : 13;
+
+      cards.forEach(function(card, i) {
+        var offset = (i - index + n) % n;
+        card.classList.remove("se-top", "se-back", "se-dragging");
+
+        if (offset === 0) {
+          card.classList.add("se-top");
+          card.style.zIndex = 50;
+          card.style.opacity = "1";
+          card.style.pointerEvents = "auto";
+          card.style.filter = "none";
+          if (dragDx) {
+            card.classList.add("se-dragging");
+            var rot = dragDx * 0.045;
+            card.style.transform = "translate3d(" + dragDx + "px," + Math.abs(dragDx) * -0.05 + "px,0) rotate(" + rot + "deg)";
+          } else {
+            card.style.transform = "translate3d(0,0,0) scale(1) rotate(0deg)";
+          }
+        } else if (offset <= 3) {
+          card.classList.add("se-back");
+          var eff = Math.max(0, offset - progress * 0.85);
+          var tx = eff * stepX;
+          var ty = eff * stepY;
+          var sc = 1 - eff * 0.065;
+          var ro = eff * (mobile ? 2.1 : 2.8);
+          var br = 1 - eff * 0.2;
+          card.style.zIndex = 50 - offset * 10;
+          card.style.opacity = eff > 3.1 ? "0" : "1";
+          card.style.pointerEvents = "auto";
+          card.style.filter = "brightness(" + br.toFixed(2) + ")";
+          if (dragDx) card.classList.add("se-dragging");
+          card.style.transform = "translate3d(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px,0) scale(" + sc.toFixed(3) + ") rotate(" + ro.toFixed(2) + "deg)";
+        } else {
+          card.classList.add("se-back");
+          card.style.zIndex = 1;
+          card.style.opacity = "0";
+          card.style.pointerEvents = "none";
+          card.style.transform = "translate3d(" + (stepX * 3.5) + "px," + (stepY * 3.5) + "px,0) scale(0.75) rotate(8deg)";
+        }
+      });
+    }
+
+    function flickOut(dir) {
+      var cards = getCards();
+      if (cards.length < 2) { applyTransforms(0); return; }
+      var top = cards[index];
+      if (!top) return;
+      var flyX = (dir >= 0 ? 1 : -1) * (window.innerWidth * 0.65 + 220);
+      top.classList.remove("se-dragging");
+      top.style.transition = "transform .36s cubic-bezier(.32,.72,.2,1),opacity .32s ease";
+      top.style.transform = "translate3d(" + flyX + "px, -18px, 0) rotate(" + (dir >= 0 ? 18 : -18) + "deg)";
+      top.style.opacity = "0";
+
+      setTimeout(function() {
+        index = (index + (dir >= 0 ? 1 : -1) + cards.length) % cards.length;
+        top.style.transition = "";
+        applyTransforms(0);
+      }, 240);
+    }
+
+    function goNext() { flickOut(1); }
+    function goPrev() {
+      var cards = getCards();
+      if (cards.length < 2) return;
+      index = (index - 1 + cards.length) % cards.length;
+      applyTransforms(0);
+    }
+
+    prevBtn.addEventListener("click", function(e) { e.stopPropagation(); goPrev(); });
+    nextBtn.addEventListener("click", function(e) { e.stopPropagation(); goNext(); });
+
+    container.addEventListener("pointerdown", function(e) {
+      if (e.button !== 0 && e.pointerType === "mouse") return;
+      var card = e.target.closest(cardSelector);
+      if (!card) return;
+      // Clicking a stacked card behind brings it directly to front
+      if (card.classList.contains("se-back")) {
+        var cards = getCards();
+        var idx = cards.indexOf(card);
+        if (idx >= 0) {
+          index = idx;
+          applyTransforms(0);
+          justDragged = true;
+          setTimeout(function() { justDragged = false; }, 120);
+        }
+        return;
+      }
+      isDragging = true;
+      draggedMoved = false;
+      activeCard = card;
+      startX = e.clientX;
+      startY = e.clientY;
+      curDx = 0;
+      if (card.setPointerCapture) {
+        try { card.setPointerCapture(e.pointerId); } catch(err) {}
+      }
+    });
+
+    container.addEventListener("pointermove", function(e) {
+      if (!isDragging || !activeCard) return;
+      var dx = e.clientX - startX;
+      var dy = e.clientY - startY;
+      if (!draggedMoved && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 12) {
+        // Vertical page scroll wins
+        isDragging = false;
+        activeCard = null;
+        applyTransforms(0);
+        return;
+      }
+      if (Math.abs(dx) > 8) draggedMoved = true;
+      if (draggedMoved) {
+        curDx = dx;
+        applyTransforms(dx);
+      }
+    });
+
+    function endDrag(e) {
+      if (!isDragging) return;
+      isDragging = false;
+      var dx = curDx;
+      var moved = draggedMoved;
+      activeCard = null;
+      curDx = 0;
+      if (moved) {
+        justDragged = true;
+        setTimeout(function() { justDragged = false; }, 120);
+      }
+      if (Math.abs(dx) > 78) {
+        flickOut(dx >= 0 ? 1 : -1);
+      } else {
+        applyTransforms(0);
+      }
+    }
+    container.addEventListener("pointerup", endDrag);
+    container.addEventListener("pointercancel", endDrag);
+
+    // Re-layout on resize
+    window.addEventListener("resize", function() { applyTransforms(0); });
+
+    // Safe observer: only reacts to added/removed cards or [hidden] filter changes, never style writes
+    var moPending = false;
+    var isApplying = false;
+    var safeApply = function(dx) {
+      if (isApplying) return;
+      isApplying = true;
+      try {
+        applyTransforms(dx);
+      } finally {
+        isApplying = false;
+      }
+    };
+    var mo = new MutationObserver(function(mutations) {
+      if (isApplying || moPending) return;
+      var relevant = false;
+      for (var m = 0; m < mutations.length; m++) {
+        var mut = mutations[m];
+        if (mut.type === "childList" && mut.target === container) { relevant = true; break; }
+        if (mut.type === "attributes" && mut.attributeName === "hidden") { relevant = true; break; }
+      }
+      if (!relevant) return;
+      moPending = true;
+      requestAnimationFrame(function() {
+        moPending = false;
+        safeApply(0);
+      });
+    });
+    mo.observe(container, { childList: true, attributes: true, subtree: true, attributeFilter: ["hidden"] });
+
+    safeApply(0);
+
+    var api = {
+      refresh: function() { index = 0; safeApply(0); },
+      next: goNext,
+      prev: goPrev
+    };
+    container.__seDeck = api;
+    return api;
+  }
+
+  var bodyMo = null;
+  function initDecks() {
+    var projectsEl = document.getElementById("projects");
+    var certsEl = document.getElementById("certs");
+    if (projectsEl && !projectsEl.__seDeck && projectsEl.querySelector(".item")) {
+      createStackDeck(projectsEl, ".item", { deckClass: "se-deck", insertAfter: true });
+    }
+    if (certsEl && !certsEl.__seDeck && certsEl.querySelector(".cert")) {
+      createStackDeck(certsEl, ".cert", { deckClass: "se-deck-wrap", insertAfter: true });
+    }
+    // Re-index Pengalaman deck whenever category filter pill changes
+    document.querySelectorAll(".pkat button").forEach(function(btn) {
+      if (btn.__seHooked) return;
+      btn.__seHooked = true;
+      btn.addEventListener("click", function() {
+        setTimeout(function() {
+          var pEl = document.getElementById("projects");
+          if (pEl && pEl.__seDeck) pEl.__seDeck.refresh();
+        }, 40);
+      });
+    });
+    // Disconnect body observer as soon as both decks are initialized
+    if (bodyMo && projectsEl && projectsEl.__seDeck && certsEl && certsEl.__seDeck) {
+      bodyMo.disconnect();
+      bodyMo = null;
+    }
+  }
+
+  // Run now and observe body until async Sheet data populates #projects / #certs (debounced)
+  var bodyPending = false;
+  initDecks();
+  if (!((document.getElementById("projects") && document.getElementById("projects").__seDeck) &&
+        (document.getElementById("certs") && document.getElementById("certs").__seDeck))) {
+    bodyMo = new MutationObserver(function() {
+      if (bodyPending) return;
+      bodyPending = true;
+      requestAnimationFrame(function() {
+        bodyPending = false;
+        initDecks();
+      });
+    });
+    bodyMo.observe(document.body, { childList: true, subtree: true });
+    setTimeout(function() {
+      if (bodyMo) { bodyMo.disconnect(); bodyMo = null; }
+      initDecks();
+    }, 15000);
+  }
 })();
 </script>
 
