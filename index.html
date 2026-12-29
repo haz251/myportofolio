@@ -331,6 +331,33 @@ section h2.display,.cta h2,.dt,.slide.s2 h2,#pengalaman h2.display{line-height:1
 #pengalaman .pjml b{flex:none;box-sizing:border-box;width:calc(10% - var(--u)*16);text-align:right;line-height:.85;position:relative;top:calc(var(--u)*-3.4)}
 }
 </style>
+<!-- ===== Google Analytics 4 (Aktif di GitHub Pages) ===== -->
+<script>
+// Ganti dengan Measurement ID dari analytics.google.com (format: G-XXXXXXXXXX)
+var GA_MEASUREMENT_ID = "G-7BBZQVM0YT";
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+if (GA_MEASUREMENT_ID && /^G-[A-Z0-9]+$/i.test(GA_MEASUREMENT_ID) && GA_MEASUREMENT_ID !== "G-XXXXXXXXXX") {
+  var gaScript = document.createElement("script");
+  gaScript.async = true;
+  gaScript.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_MEASUREMENT_ID);
+  document.head.appendChild(gaScript);
+  gtag("js", new Date());
+  gtag("config", GA_MEASUREMENT_ID);
+  document.addEventListener("click", function(e) {
+    var link = e.target.closest("a");
+    if (!link) return;
+    var href = link.getAttribute("href") || "";
+    if (/wa\.me|whatsapp|mailto:|linkedin\.com|instagram\.com|tiktok\.com/i.test(href)) {
+      gtag("event", "klik_kontak", { label: (link.textContent || "").trim(), url: href });
+    } else if (/^#\/kegiatan\//.test(href)) {
+      gtag("event", "lihat_pengalaman", { tujuan: decodeURIComponent(href) });
+    } else if (link.classList.contains("go")) {
+      gtag("event", "lihat_sertifikat", { url: href });
+    }
+  });
+}
+</script>
 </head>
 <body>
 <div id="home">
